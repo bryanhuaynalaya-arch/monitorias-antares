@@ -1,10 +1,10 @@
 const materias = [
-  {nombre:'Matemáticas Básicas', tono:'algebra', imagen:'matematicas', simbolo:'x²', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
-  {nombre:'Geometría Vectorial', tono:'geometria', imagen:'geometria', simbolo:'v⃗', temas:['Vectores','Rectas','Planos']},
-  {nombre:'Cálculo Diferencial', tono:'diferencial', imagen:'calculo', simbolo:'f′', temas:['Límites','Derivadas','Aplicaciones']},
-  {nombre:'Álgebra Lineal', tono:'lineal', imagen:'algebra-lineal', simbolo:'[A]', temas:['Matrices','Sistemas','Espacios vectoriales']},
-  {nombre:'Cálculo Integral', tono:'integral', imagen:'calculo-integral', simbolo:'∫', temas:['Integrales','Técnicas','Aplicaciones']},
-  {nombre:'Física Mecánica', tono:'fisica', imagen:'fisica-mecanica', simbolo:'F', temas:['Movimiento','Fuerzas','Energía']}
+  {nombre:'Matemáticas Básicas', tono:'algebra', simbolo:'x²', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
+  {nombre:'Geometría Vectorial', tono:'geometria', simbolo:'v⃗', temas:['Vectores','Rectas','Planos']},
+  {nombre:'Cálculo Diferencial', tono:'diferencial', simbolo:'f′', temas:['Límites','Derivadas','Aplicaciones']},
+  {nombre:'Álgebra Lineal', tono:'lineal', simbolo:'[A]', temas:['Matrices','Sistemas','Espacios vectoriales']},
+  {nombre:'Cálculo Integral', tono:'integral', simbolo:'∫', temas:['Integrales','Técnicas','Aplicaciones']},
+  {nombre:'Física Mecánica', tono:'fisica', simbolo:'F', temas:['Movimiento','Fuerzas','Energía']}
 ];
 const normalizar = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es').trim();
 const tipos = [['Todos','todos'],['Videos','video'],['Documentos','documento'],['Parciales','parcial']];
@@ -33,10 +33,7 @@ let materia = 'Todas', tipo = 'todos', visibles = 12;
 let videoActivo = null;
 $('materia-tarjetas').innerHTML = materias.map(m => `
   <button class="subject-card ${m.tono}" type="button" data-materia="${esc(m.nombre)}">
-    <span class="subject-symbol" aria-hidden="true">
-      <img src="assets/${m.imagen}.webp" alt="" width="76" height="76" loading="lazy">
-      <span>${m.simbolo}</span>
-    </span>
+    <span class="subject-symbol" aria-hidden="true">${esc(m.simbolo)}</span>
     <span class="subject-info">
       <strong>${esc(m.nombre)}</strong>
       <span>${m.temas.slice(0, 3).map(esc).join(' · ')}</span>

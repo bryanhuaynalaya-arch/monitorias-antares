@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131923">
+  <meta name="theme-color" content="#183231">
   <meta name="description" content="Parciales, talleres y monitorías de matemáticas y física para estudiantes del ITM. Al Tablero es una iniciativa estudiantil independiente.">
   <title>Al Tablero | Biblioteca de estudio para estudiantes del ITM</title>
   <link rel="icon" href="assets/al-tablero-marca.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=marca-1">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=natural-1">
   <script src="contenido.js?v=tutoriales-1" defer></script>
-  <script src="app.js?v=marca-1" defer></script>
+  <script src="app.js?v=natural-1" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
 </head>
 <body>
@@ -40,9 +40,8 @@
   <main id="contenido" class="workspace" tabindex="-1">
     <section id="inicio" class="hero" data-pantalla aria-labelledby="hero-title">
       <div class="hero-lead">
-        <p class="hero-context">Apoyo académico para estudiantes del ITM</p>
-        <h1 id="hero-title" tabindex="-1">Estudia a<br><em>tu ritmo.</em></h1>
-        <p class="hero-intro">Tutoriales paso a paso, parciales y guías para estudiantes del ITM.</p>
+        <h1 id="hero-title" tabindex="-1">Material para<br class="desktop-break"> tus clases.</h1>
+        <p class="hero-intro">Parciales, guías y tutoriales de matemáticas y física para estudiantes del ITM.</p>
         <form id="busqueda-portada" class="hero-search" action="#materiales" role="search" aria-label="Buscar en la biblioteca">
           <label class="sr-only" for="consulta-portada">Tema, materia o parcial</label>
           <input id="consulta-portada" type="search" placeholder="Ej. Cálculo integral, parcial 2" />
@@ -50,12 +49,12 @@
         </form>
       </div>
       <div class="shortcuts" id="accesos">
-        <h2 tabindex="-1">Empieza a estudiar</h2>
-        <a class="shortcut-featured" href="#tutoriales"><span class="shortcut-icon" aria-hidden="true">▶</span><span>Explorar tutoriales</span><span aria-hidden="true">↗</span></a>
-        <a href="#materiales" data-recurso-tipo="parcial"><span class="shortcut-icon" aria-hidden="true">✎</span><span>Parciales de práctica</span><span aria-hidden="true">↗</span></a>
-        <a href="#materiales" data-recurso-tipo="documento"><span class="shortcut-icon" aria-hidden="true">▤</span><span>Talleres y documentos</span><span aria-hidden="true">↗</span></a>
-        <a href="#notas"><span class="shortcut-icon" aria-hidden="true">±</span><span>Calcular mi nota</span><span aria-hidden="true">↗</span></a>
-        <a href="#monitorias"><span class="shortcut-icon" aria-hidden="true">◷</span><span>Horarios de monitorías</span><span aria-hidden="true">↗</span></a>
+        <h2>Accesos rápidos</h2>
+        <a href="#tutoriales"><span class="shortcut-icon" aria-hidden="true">▶</span><span>Explorar tutoriales</span><span aria-hidden="true">→</span></a>
+        <a href="#materiales" data-recurso-tipo="parcial"><span class="shortcut-icon" aria-hidden="true">✎</span><span>Parciales de práctica</span><span aria-hidden="true">→</span></a>
+        <a href="#materiales" data-recurso-tipo="documento"><span class="shortcut-icon" aria-hidden="true">▤</span><span>Talleres y documentos</span><span aria-hidden="true">→</span></a>
+        <a href="#notas"><span class="shortcut-icon" aria-hidden="true">±</span><span>Calcular mi nota</span><span aria-hidden="true">→</span></a>
+        <a href="#monitorias"><span class="shortcut-icon" aria-hidden="true">◷</span><span>Horarios de monitorías</span><span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -72,7 +71,6 @@
           </div>
           <div id="video-catalogo" class="video-grid"></div>
           <div id="video-vacio" class="video-empty" hidden>
-            <span class="empty-play" aria-hidden="true">▶</span>
             <h3 id="video-vacio-titulo">Los tutoriales se publicarán aquí</h3>
             <p>Mientras tanto, puedes practicar con los parciales y las guías.</p>
             <a id="video-material" href="#materiales">Ver material de apoyo <span aria-hidden="true">↗</span></a>
