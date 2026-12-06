@@ -10,10 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=estudio-2">
+  <link rel="stylesheet" href="style.css?v=atelier-1">
   <script src="contenido.js?v=tutoriales-1" defer></script>
   <script src="app.js?v=estudio-2" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
+  <script src="atelier.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" id="saltar-contenido" href="#contenido">Ir al contenido</a>
@@ -45,10 +46,12 @@
           <input id="consulta-portada" type="search" placeholder="Ej. Cálculo integral, parcial 2" />
           <button type="submit">Buscar <span aria-hidden="true">↗</span></button>
         </form>
-      <div class="hero-lead">
-        <p class="cover-topic">Cálculo integral · Parcial 3</p>
-        <h1 id="hero-title" tabindex="-1">Practica para<br> el parcial.</h1>
+      <div class="hero-lead" data-tone="0" role="region" aria-label="Parciales destacados">
+        <canvas class="math-cover" data-shape="0" aria-hidden="true"></canvas>
+        <p class="cover-topic">Parcial 3</p>
+        <h1 id="hero-title" tabindex="-1">Cálculo Integral</h1>
         <a class="cover-link" href="https://drive.google.com/file/d/1Px5Qf4o7uDCf5CyBtkhgXeOuPic7oRhM/view">Abrir parcial <span aria-hidden="true">↗</span></a>
+        <div class="cover-controls"><button type="button" data-step="-1" aria-label="Parcial anterior">←</button><output aria-live="polite">1 / 4</output><button type="button" data-step="1" aria-label="Parcial siguiente">→</button></div>
 
       </div>
       <div class="shortcuts" id="accesos">
@@ -61,7 +64,7 @@
       </div>
       <section class="study-shelf" aria-labelledby="study-heading">
         <h2 id="study-heading">En la mesa de estudio</h2>
-        <div class="study-books"><a href="https://drive.google.com/file/d/1qgMVVBzAwrrphOwhSvQGnUmzHeYfcYwb/view"><span class="book-symbol" aria-hidden="true">∂</span><span>Cálculo Diferencial</span><strong>Parcial 4</strong></a><a href="https://drive.google.com/file/d/1Q862cKetqqwnKxd9k7IVFeDLxZTjbBj5/view"><span class="book-symbol" aria-hidden="true">↗</span><span>Geometría Vectorial</span><strong>Parcial 3 institucional</strong></a><a href="https://drive.google.com/file/d/1-Eafx7D6yEm0IGT7KdINCQStM1tyqsjW/view"><span class="book-symbol" aria-hidden="true">Σ</span><span>Matemáticas Básicas</span><strong>Parcial 4</strong></a></div>
+        <div class="study-books"><a href="https://drive.google.com/file/d/1qgMVVBzAwrrphOwhSvQGnUmzHeYfcYwb/view"><canvas class="math-cover" data-shape="1" aria-hidden="true"></canvas><span class="book-name">Cálculo Diferencial</span><strong>Parcial 4</strong></a><a href="https://drive.google.com/file/d/1Q862cKetqqwnKxd9k7IVFeDLxZTjbBj5/view"><canvas class="math-cover" data-shape="2" aria-hidden="true"></canvas><span class="book-name">Geometría Vectorial</span><strong>Parcial 3 institucional</strong></a><a href="https://drive.google.com/file/d/1-Eafx7D6yEm0IGT7KdINCQStM1tyqsjW/view"><canvas class="math-cover" data-shape="3" aria-hidden="true"></canvas><span class="book-name">Matemáticas Básicas</span><strong>Parcial 4</strong></a></div>
       </section>
     </section>
 
