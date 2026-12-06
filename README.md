@@ -30,7 +30,7 @@ Los recursos actuales están enlazados desde la carpeta pública «Repositorio I
 
 Las imágenes de las seis materias están en `assets/`. Cuando tengas una clase real, agrégala como recurso `tipo: "video"` en `contenido.js`; aparecerá en Tutoriales y en la biblioteca. La duración es opcional. Activa la inserción en YouTube si quieres que el video se reproduzca dentro de la página. El estado «Visto» se guarda en el navegador del estudiante.
 
-Los retos interactivos se editan en `retos`. Cada pregunta contiene las opciones, el índice de la respuesta correcta (la primera opción vale `0`) y una explicación.
+Los datos de los retos quedan guardados en `retos` para una futura edición. Actualmente la web no muestra ese apartado.
 
 ## Horarios y solicitudes
 

@@ -6,24 +6,24 @@
   <meta name="theme-color" content="#131923">
   <meta name="description" content="Parciales, talleres y monitorías de matemáticas y física para estudiantes del ITM. Al Tablero es una iniciativa estudiantil independiente.">
   <title>Al Tablero | Biblioteca de estudio para estudiantes del ITM</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/al-tablero-marca.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=canales-1">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=marca-1">
   <script src="contenido.js?v=tutoriales-1" defer></script>
-  <script src="app.js?v=canales-1" defer></script>
+  <script src="app.js?v=marca-1" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#inicio">Ir al contenido</a>
+  <a class="skip-link" id="saltar-contenido" href="#contenido">Ir al contenido</a>
   <aside class="sidebar">
     <a class="brand" href="#inicio">
-      <span class="brand-mark" aria-hidden="true">a<span>↗</span></span>
-      <span>Al Tablero</span>
+      <img class="brand-mark" src="assets/al-tablero-marca.webp" alt="" width="48" height="48">
+      <span>Al <b>Tablero</b></span>
     </a>
     <nav class="site-nav" aria-label="Navegación principal">
-      <a href="#inicio" aria-current="location"><span aria-hidden="true">⌂</span>Inicio</a>
+      <a href="#inicio" aria-current="page"><span aria-hidden="true">⌂</span>Inicio</a>
       <a href="#tutoriales"><span aria-hidden="true">▶</span>Tutoriales</a>
       <a href="#materias"><span aria-hidden="true">▦</span>Materias</a>
       <a href="#materiales"><span aria-hidden="true">≡</span>Biblioteca</a>
@@ -37,12 +37,12 @@
     <p class="sidebar-note">Iniciativa estudiantil independiente para estudiantes del ITM.</p>
   </aside>
 
-  <main id="inicio" class="workspace" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
+  <main id="contenido" class="workspace" tabindex="-1">
+    <section id="inicio" class="hero" data-pantalla aria-labelledby="hero-title">
       <div class="hero-lead">
         <p class="hero-context">Apoyo académico para estudiantes del ITM</p>
-        <h1 id="hero-title">Tu espacio<br>para <em>estudiar.</em></h1>
-        <p class="hero-intro">Videos paso a paso, ejercicios de práctica y parciales para estudiantes del ITM.</p>
+        <h1 id="hero-title" tabindex="-1">Estudia a<br><em>tu ritmo.</em></h1>
+        <p class="hero-intro">Tutoriales paso a paso, parciales y guías para estudiantes del ITM.</p>
         <form id="busqueda-portada" class="hero-search" action="#materiales" role="search" aria-label="Buscar en la biblioteca">
           <label class="sr-only" for="consulta-portada">Tema, materia o parcial</label>
           <input id="consulta-portada" type="search" placeholder="Ej. Cálculo integral, parcial 2" />
@@ -50,7 +50,7 @@
         </form>
       </div>
       <div class="shortcuts" id="accesos">
-        <h2>Empieza a estudiar</h2>
+        <h2 tabindex="-1">Empieza a estudiar</h2>
         <a class="shortcut-featured" href="#tutoriales"><span class="shortcut-icon" aria-hidden="true">▶</span><span>Explorar tutoriales</span><span aria-hidden="true">↗</span></a>
         <a href="#materiales" data-recurso-tipo="parcial"><span class="shortcut-icon" aria-hidden="true">✎</span><span>Parciales de práctica</span><span aria-hidden="true">↗</span></a>
         <a href="#materiales" data-recurso-tipo="documento"><span class="shortcut-icon" aria-hidden="true">▤</span><span>Talleres y documentos</span><span aria-hidden="true">↗</span></a>
@@ -59,9 +59,9 @@
       </div>
     </section>
 
-    <section id="tutoriales" class="section">
+    <section id="tutoriales" data-pantalla class="section">
       <div class="section-head">
-        <h2>Tutoriales</h2>
+        <h2 tabindex="-1">Tutoriales</h2>
         <label class="tutorial-select" for="video-materia">Materia <select id="video-materia"></select></label>
       </div>
       <div class="tutorial-layout">
@@ -78,31 +78,18 @@
             <a id="video-material" href="#materiales">Ver material de apoyo <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <form id="reto-formulario" class="practice" hidden>
-          <h3>Reto rápido</h3>
-          <p id="reto-tema" class="practice-topic"></p>
-          <fieldset>
-            <legend id="reto-pregunta"></legend>
-            <div id="reto-opciones" class="practice-options"></div>
-          </fieldset>
-          <p id="reto-respuesta" class="practice-feedback" role="status" hidden></p>
-          <div class="practice-actions">
-            <button id="reto-comprobar" class="solid-button" type="submit" disabled>Comprobar</button>
-            <button id="reto-siguiente" type="button">Otra pregunta</button>
-          </div>
-        </form>
       </div>
     </section>
 
-    <section id="materias" class="section">
+    <section id="materias" data-pantalla class="section">
       <div class="section-head">
-        <h2>Materias</h2>
+        <h2 tabindex="-1">Materias</h2>
         <p>Selecciona un curso para ver sus recursos.</p>
       </div>
       <div id="materia-tarjetas" class="subject-grid"></div>
     </section>
 
-    <section id="materiales" class="section">
+    <section id="materiales" data-pantalla class="section">
       <div class="section-head">
         <h2 id="materiales-titulo" tabindex="-1">Biblioteca</h2>
         <p>Busca por tema o combina los filtros.</p>
@@ -135,9 +122,9 @@
       <p class="library-note">Material compartido para uso académico y personal. <a href="https://docs.google.com/document/d/1-Y_70zsEphKG5z8BOYu836AIRoQxl25PCgGbtWYi5-o" target="_blank" rel="noopener noreferrer">Lee el aviso de uso ↗</a> · <a href="https://drive.google.com/drive/folders/1BXZUxeSngRr7V2_qlkdotH4i8S8XUJqI" target="_blank" rel="noopener noreferrer">Explora la carpeta completa ↗</a></p>
     </section>
 
-    <section id="notas" class="section">
+    <section id="notas" data-pantalla class="section">
       <div class="section-head">
-        <h2>Calculadora de notas</h2>
+        <h2 tabindex="-1">Calculadora de notas</h2>
         <p>Escala de 0 a 5</p>
       </div>
       <form id="calculadora-notas" class="grade-calculator" novalidate>
@@ -175,9 +162,9 @@
       </template>
     </section>
 
-    <section id="monitorias" class="section tutoring">
+    <section id="monitorias" data-pantalla class="section tutoring">
       <div>
-        <h2>Monitorías gratuitas</h2>
+        <h2 tabindex="-1">Monitorías gratuitas</h2>
         <p>Sesiones de apoyo para estudiantes del ITM.</p>
         <a id="contacto" class="solid-button" href="#monitorias" hidden>Solicitar monitoría <span aria-hidden="true">↗</span></a>
       </div>
@@ -187,7 +174,7 @@
     <noscript>Activa JavaScript para buscar o consulta la <a href="https://drive.google.com/drive/folders/1BXZUxeSngRr7V2_qlkdotH4i8S8XUJqI">carpeta de materiales en Drive</a>.</noscript>
     <footer class="footer">
       <span>Al Tablero · Iniciativa estudiantil independiente</span>
-      <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+      <a href="#inicio">Ir al inicio <span aria-hidden="true">↗</span></a>
     </footer>
   </main>
 

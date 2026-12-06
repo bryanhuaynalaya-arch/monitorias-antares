@@ -31,8 +31,6 @@ try {
 
 let materia = 'Todas', tipo = 'todos', visibles = 12;
 let videoActivo = null;
-let retoActual = null;
-let indiceReto = 0;
 $('materia-tarjetas').innerHTML = materias.map(m => `
   <button class="subject-card ${m.tono}" type="button" data-materia="${esc(m.nombre)}">
     <span class="subject-symbol" aria-hidden="true">
@@ -113,23 +111,35 @@ function aplicarFiltros({curso = 'Todas', formato = 'todos', consulta = ''} = {}
   pintar();
 }
 
-function irABiblioteca() {
-  if (location.hash !== '#materiales') history.pushState(null, '', '#materiales');
-  actualizarNavegacion();
-  $('materiales-titulo').focus({preventScroll: true});
-  $('materiales').scrollIntoView();
-}
+const pantallas = [...document.querySelectorAll('[data-pantalla]')];
 
-function actualizarNavegacion() {
-  const seccion = location.hash || '#inicio';
+function mostrarPantalla(moverFoco = false) {
+  const fragmento = location.hash.slice(1);
+  const activa = pantallas.find(pantalla => pantalla.id === fragmento) || pantallas[0];
+  pantallas.forEach(pantalla => {pantalla.hidden = pantalla !== activa;});
   document.querySelectorAll('.site-nav a').forEach(enlace => {
-    if (enlace.hash === seccion) enlace.setAttribute('aria-current', 'location');
+    if (enlace.hash === `#${activa.id}`) enlace.setAttribute('aria-current', 'page');
     else enlace.removeAttribute('aria-current');
   });
+  if (moverFoco) {
+    activa.querySelector('h1, h2')?.focus({preventScroll: true});
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
 }
 
-window.addEventListener('hashchange', actualizarNavegacion);
-actualizarNavegacion();
+function irAPantalla(id) {
+  if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+  mostrarPantalla(true);
+}
+
+function irABiblioteca() { irAPantalla('materiales'); }
+
+window.addEventListener('hashchange', () => mostrarPantalla(true));
+$('saltar-contenido').addEventListener('click', event => {
+  event.preventDefault();
+  $('contenido').focus();
+});
+mostrarPantalla();
 
 $('busqueda-portada').addEventListener('submit', event => {
   event.preventDefault();
@@ -242,32 +252,12 @@ $('video-completado').addEventListener('click', () => {
   });
 });
 
-const retos = Array.isArray(datos.retos) ? datos.retos : [];
-function pintarReto() {
-  const materiaElegida = $('video-materia').value;
-  const disponibles = retos.filter(reto => materiaElegida === 'Todas' || reto.materia === materiaElegida);
-  retoActual = disponibles[indiceReto % disponibles.length];
-  $('reto-formulario').hidden = !retoActual;
-  if (!retoActual) return;
-
-  $('reto-tema').textContent = retoActual.materia;
-  $('reto-pregunta').textContent = retoActual.pregunta;
-  $('reto-opciones').innerHTML = retoActual.opciones.map((opcion, indice) =>
-    `<label><input type="radio" name="respuesta" value="${indice}"><span>${esc(opcion)}</span></label>`
-  ).join('');
-  $('reto-respuesta').hidden = true;
-  $('reto-comprobar').disabled = true;
-  $('reto-siguiente').hidden = disponibles.length <= 1;
-}
-
 function actualizarCanal() {
   const materiaElegida = $('video-materia').value;
   $('canal-lista').querySelectorAll('[data-canal]').forEach(boton => {
     boton.setAttribute('aria-pressed', String(boton.dataset.canal === materiaElegida));
   });
-  indiceReto = 0;
   pintarTutoriales();
-  pintarReto();
 }
 
 $('video-materia').addEventListener('change', actualizarCanal);
@@ -276,10 +266,7 @@ $('canal-lista').addEventListener('click', event => {
   if (!boton) return;
   $('video-materia').value = boton.dataset.canal;
   actualizarCanal();
-  if (location.hash !== '#tutoriales') history.pushState(null, '', '#tutoriales');
-  actualizarNavegacion();
-  $('video-materia').focus({preventScroll:true});
-  $('tutoriales').scrollIntoView();
+  irAPantalla('tutoriales');
 });
 $('video-material').addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -287,26 +274,6 @@ $('video-material').addEventListener('click', event => {
   aplicarFiltros({curso: $('video-materia').value});
   irABiblioteca();
 });
-$('reto-formulario').addEventListener('change', () => {
-  $('reto-comprobar').disabled = false;
-  $('reto-respuesta').hidden = true;
-});
-$('reto-formulario').addEventListener('submit', event => {
-  event.preventDefault();
-  const seleccion = $('reto-opciones').querySelector('input:checked');
-  if (!retoActual || !seleccion) return;
-  const correcto = Number(seleccion.value) === retoActual.correcta;
-  const salida = $('reto-respuesta');
-  salida.dataset.correcto = String(correcto);
-  salida.textContent = `${correcto ? 'Correcto.' : 'Revisa el procedimiento.'} ${retoActual.explicacion}`;
-  salida.hidden = false;
-});
-$('reto-siguiente').addEventListener('click', () => {
-  indiceReto += 1;
-  pintarReto();
-  $('reto-opciones').querySelector('input')?.focus();
-});
-
 if(Array.isArray(datos.horarios) && datos.horarios.length){$('horarios').innerHTML=datos.horarios.map(h=>`<div class="schedule-item"><strong>${esc(h.materia)}</strong><span>${esc(h.dia)} · ${esc(h.hora)} · ${esc(h.modalidad)}</span></div>`).join('');}else{$('horarios').innerHTML='<p class="schedule-empty">Horarios por anunciar</p>';}
 if(https(datos.formulario)){const a=$('contacto');a.href=https(datos.formulario);a.target='_blank';a.rel='noopener noreferrer';a.hidden=false;}
 pintar();
