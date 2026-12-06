@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=tutoriales-1">
+  <link rel="stylesheet" href="style.css?v=calculadora-1">
   <script src="contenido.js?v=tutoriales-1" defer></script>
   <script src="app.js?v=tutoriales-1" defer></script>
+  <script src="notas.js?v=calculadora-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inicio">Ir al contenido</a>
@@ -26,6 +27,7 @@
       <a href="#tutoriales"><span aria-hidden="true">▶</span>Tutoriales</a>
       <a href="#materias"><span aria-hidden="true">▦</span>Materias</a>
       <a href="#materiales"><span aria-hidden="true">≡</span>Biblioteca</a>
+      <a href="#notas"><span aria-hidden="true">±</span>Notas</a>
       <a href="#monitorias"><span aria-hidden="true">↗</span>Monitorías</a>
     </nav>
     <p class="sidebar-note">Iniciativa estudiantil independiente para estudiantes del ITM.</p>
@@ -48,6 +50,7 @@
         <a class="shortcut-featured" href="#tutoriales"><span class="shortcut-icon" aria-hidden="true">▶</span><span>Explorar tutoriales</span><span aria-hidden="true">↗</span></a>
         <a href="#materiales" data-recurso-tipo="parcial"><span class="shortcut-icon" aria-hidden="true">✎</span><span>Parciales de práctica</span><span aria-hidden="true">↗</span></a>
         <a href="#materiales" data-recurso-tipo="documento"><span class="shortcut-icon" aria-hidden="true">▤</span><span>Talleres y documentos</span><span aria-hidden="true">↗</span></a>
+        <a href="#notas"><span class="shortcut-icon" aria-hidden="true">±</span><span>Calcular mi nota</span><span aria-hidden="true">↗</span></a>
         <a href="#monitorias"><span class="shortcut-icon" aria-hidden="true">◷</span><span>Horarios de monitorías</span><span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -126,6 +129,46 @@
         </div>
       </div>
       <p class="library-note">Material compartido para uso académico y personal. <a href="https://docs.google.com/document/d/1-Y_70zsEphKG5z8BOYu836AIRoQxl25PCgGbtWYi5-o" target="_blank" rel="noopener noreferrer">Lee el aviso de uso ↗</a> · <a href="https://drive.google.com/drive/folders/1BXZUxeSngRr7V2_qlkdotH4i8S8XUJqI" target="_blank" rel="noopener noreferrer">Explora la carpeta completa ↗</a></p>
+    </section>
+
+    <section id="notas" class="section">
+      <div class="section-head">
+        <h2>Calculadora de notas</h2>
+        <p>Escala de 0 a 5</p>
+      </div>
+      <form id="calculadora-notas" class="grade-calculator" novalidate>
+        <div class="grade-inputs">
+          <div class="grade-goal">
+            <label for="nota-meta">Nota que quieres alcanzar</label>
+            <input id="nota-meta" name="meta" inputmode="decimal" value="3,0" maxlength="5" aria-describedby="nota-ayuda">
+          </div>
+          <p id="nota-ayuda" class="grade-help">Escribe el porcentaje y la nota de cada evaluación. Deja vacía la nota que aún te falta.</p>
+          <div class="grade-columns" aria-hidden="true"><span>Evaluación</span><span>Peso %</span><span>Nota</span><span></span></div>
+          <div id="nota-filas"></div>
+          <button id="nota-agregar" class="grade-add" type="button">+ Agregar evaluación</button>
+          <p id="nota-error" class="grade-error" role="status" hidden></p>
+        </div>
+        <div class="grade-summary" id="nota-resultados">
+          <div class="grade-answer" aria-live="polite" aria-atomic="true">
+            <span id="nota-titulo">Promedio necesario en lo que falta</span>
+            <strong id="nota-necesaria">3,00</strong>
+            <p id="nota-estado"></p>
+          </div>
+          <dl class="grade-breakdown">
+            <div><dt>Nota acumulada</dt><dd id="nota-acumulada"></dd></div>
+            <div><dt>Porcentaje calificado</dt><dd id="nota-peso"></dd></div>
+            <div><dt>Máxima nota final posible</dt><dd id="nota-maxima"></dd></div>
+          </dl>
+        </div>
+      </form>
+      <template id="nota-plantilla">
+        <div class="grade-row">
+          <input type="text" data-campo="nombre" maxlength="40">
+          <input data-campo="peso" inputmode="decimal" placeholder="%" maxlength="6">
+          <input data-campo="nota" inputmode="decimal" placeholder="Pend." maxlength="5">
+          <button class="grade-remove" type="button" data-quitar>×</button>
+        </div>
+      </template>
     </section>
 
     <section id="monitorias" class="section tutoring">
