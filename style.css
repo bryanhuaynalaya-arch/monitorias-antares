@@ -27,3 +27,49 @@
 .topic-group span{border-radius:999px;background:white;border:1px solid #d8e5e8;padding:4px 8px;font-size:.75rem;color:#54707b}
 @media(max-width:760px){.hero{background-position:64% center}.hero:before{background:linear-gradient(90deg,#071d34 0%,#081f36e8 55%,#0a2540a1 100%)}.hero-inner{min-height:550px}.topic-suggestions{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.hero{background-position:59% center}.hero:before{background:#071d34d9}.hero-inner{min-height:565px}.subject-image{height:178px}.topic-suggestions{grid-template-columns:1fr}}
+
+/* Portada y búsqueda de Al Tablero */
+.hero-inner {
+  min-height: clamp(380px, 54vw, 490px);
+  padding-block: clamp(48px, 7vw, 72px);
+}
+
+.hero h1 {
+  font-size: clamp(3.15rem, 8vw, 6.5rem);
+}
+
+.clear-filters {
+  align-self: center;
+  min-height: 46px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #08636d;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.clear-filters:hover {
+  background: #e8f6f5;
+}
+
+@media (max-width: 560px) {
+  .hero-inner {
+    min-height: 320px;
+  }
+
+  .clear-filters {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .subject-image img {
+    transition: none;
+  }
+}
