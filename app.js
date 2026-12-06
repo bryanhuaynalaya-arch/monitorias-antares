@@ -1,10 +1,10 @@
 const materias = [
-  {nombre:'Matemáticas Básicas', tono:'algebra', simbolo:'x²', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
-  {nombre:'Geometría Vectorial', tono:'geometria', simbolo:'v⃗', temas:['Vectores','Rectas','Planos']},
-  {nombre:'Cálculo Diferencial', tono:'diferencial', simbolo:'f′', temas:['Límites','Derivadas','Aplicaciones']},
-  {nombre:'Álgebra Lineal', tono:'lineal', simbolo:'[A]', temas:['Matrices','Sistemas','Espacios vectoriales']},
-  {nombre:'Cálculo Integral', tono:'integral', simbolo:'∫', temas:['Integrales','Técnicas','Aplicaciones']},
-  {nombre:'Física Mecánica', tono:'fisica', simbolo:'F', temas:['Movimiento','Fuerzas','Energía']}
+  {nombre:'Matemáticas Básicas', tono:'algebra', imagen:'matematicas', simbolo:'x²', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
+  {nombre:'Geometría Vectorial', tono:'geometria', imagen:'geometria', simbolo:'v⃗', temas:['Vectores','Rectas','Planos']},
+  {nombre:'Cálculo Diferencial', tono:'diferencial', imagen:'calculo', simbolo:'f′', temas:['Límites','Derivadas','Aplicaciones']},
+  {nombre:'Álgebra Lineal', tono:'lineal', imagen:'algebra-lineal', simbolo:'[A]', temas:['Matrices','Sistemas','Espacios vectoriales']},
+  {nombre:'Cálculo Integral', tono:'integral', imagen:'calculo-integral', simbolo:'∫', temas:['Integrales','Técnicas','Aplicaciones']},
+  {nombre:'Física Mecánica', tono:'fisica', imagen:'fisica-mecanica', simbolo:'F', temas:['Movimiento','Fuerzas','Energía']}
 ];
 const normalizar = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es').trim();
 const tipos = [['Todos','todos'],['Videos','video'],['Documentos','documento'],['Parciales','parcial']];
@@ -35,7 +35,10 @@ let retoActual = null;
 let indiceReto = 0;
 $('materia-tarjetas').innerHTML = materias.map(m => `
   <button class="subject-card ${m.tono}" type="button" data-materia="${esc(m.nombre)}">
-    <span class="subject-symbol" aria-hidden="true">${m.simbolo}</span>
+    <span class="subject-symbol" aria-hidden="true">
+      <img src="assets/${m.imagen}.webp" alt="" width="76" height="76" loading="lazy">
+      <span>${m.simbolo}</span>
+    </span>
     <span class="subject-info">
       <strong>${esc(m.nombre)}</strong>
       <span>${m.temas.slice(0, 3).map(esc).join(' · ')}</span>
@@ -46,6 +49,11 @@ $('materia-tarjetas').innerHTML = materias.map(m => `
 const opcionesMateria = ['Todas', ...materias.map(m => m.nombre)].map(n => `<option>${esc(n)}</option>`).join('');
 $('materia-filtro').innerHTML = opcionesMateria;
 $('video-materia').innerHTML = opcionesMateria;
+$('canal-lista').innerHTML = materias.map(m =>
+  `<button type="button" data-canal="${esc(m.nombre)}" aria-pressed="false">
+    <span aria-hidden="true">#</span>${esc(m.nombre)}
+  </button>`
+).join('');
 $('tipos').innerHTML = tipos.map(([label, value]) =>
   `<button type="button" data-tipo="${value}" aria-pressed="false">${label}</button>`
 ).join('');
@@ -252,10 +260,26 @@ function pintarReto() {
   $('reto-siguiente').hidden = disponibles.length <= 1;
 }
 
-$('video-materia').addEventListener('change', () => {
+function actualizarCanal() {
+  const materiaElegida = $('video-materia').value;
+  $('canal-lista').querySelectorAll('[data-canal]').forEach(boton => {
+    boton.setAttribute('aria-pressed', String(boton.dataset.canal === materiaElegida));
+  });
   indiceReto = 0;
   pintarTutoriales();
   pintarReto();
+}
+
+$('video-materia').addEventListener('change', actualizarCanal);
+$('canal-lista').addEventListener('click', event => {
+  const boton = event.target.closest('[data-canal]');
+  if (!boton) return;
+  $('video-materia').value = boton.dataset.canal;
+  actualizarCanal();
+  if (location.hash !== '#tutoriales') history.pushState(null, '', '#tutoriales');
+  actualizarNavegacion();
+  $('video-materia').focus({preventScroll:true});
+  $('tutoriales').scrollIntoView();
 });
 $('video-material').addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -286,5 +310,4 @@ $('reto-siguiente').addEventListener('click', () => {
 if(Array.isArray(datos.horarios) && datos.horarios.length){$('horarios').innerHTML=datos.horarios.map(h=>`<div class="schedule-item"><strong>${esc(h.materia)}</strong><span>${esc(h.dia)} · ${esc(h.hora)} · ${esc(h.modalidad)}</span></div>`).join('');}else{$('horarios').innerHTML='<p class="schedule-empty">Horarios por anunciar</p>';}
 if(https(datos.formulario)){const a=$('contacto');a.href=https(datos.formulario);a.target='_blank';a.rel='noopener noreferrer';a.hidden=false;}
 pintar();
-pintarTutoriales();
-pintarReto();
+actualizarCanal();
