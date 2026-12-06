@@ -1,6 +1,14 @@
 /* Recursos alojados en Google Drive: solo se guardan enlaces en GitHub.
    Para agregar uno, copia el formato de un recurso y usa un enlace público HTTPS. */
 window.CONTENIDO = {
+  retos: [
+    {"materia":"Matemáticas Básicas","pregunta":"Si 3x + 2 = 14, ¿cuánto vale x?","opciones":["3","4","6"],"correcta":1,"explicacion":"Resta 2 en ambos lados. Queda 3x = 12, así que x = 4."},
+    {"materia":"Geometría Vectorial","pregunta":"¿Cuál es el producto punto de (2, 1) y (1, −2)?","opciones":["0","2","4"],"correcta":0,"explicacion":"Multiplica las componentes correspondientes y suma: 2·1 + 1·(−2) = 0."},
+    {"materia":"Cálculo Diferencial","pregunta":"¿Cuál es la derivada de f(x) = x³ − 2x?","opciones":["3x² − 2x","x² − 2","3x² − 2"],"correcta":2,"explicacion":"La derivada de x³ es 3x² y la de −2x es −2."},
+    {"materia":"Álgebra Lineal","pregunta":"¿Qué condición garantiza que una matriz cuadrada es invertible?","opciones":["Su determinante es distinto de cero","Su traza es cero","Todos sus elementos son positivos"],"correcta":0,"explicacion":"Una matriz cuadrada tiene inversa si y solo si su determinante es distinto de cero."},
+    {"materia":"Cálculo Integral","pregunta":"¿Cuánto vale la integral definida de 2x entre 0 y 3?","opciones":["3","6","9"],"correcta":2,"explicacion":"Una antiderivada es x². Al evaluarla, 3² − 0² = 9."},
+    {"materia":"Física Mecánica","pregunta":"Sobre una masa de 2 kg actúa una fuerza neta de 6 N. ¿Cuál es su aceleración?","opciones":["3 m/s²","8 m/s²","12 m/s²"],"correcta":0,"explicacion":"Por la segunda ley de Newton, a = F/m = 6 N / 2 kg = 3 m/s²."}
+  ],
   recursos: [
     {"materia":"Cálculo Integral","tema":"Parcial 4","tipo":"documento","titulo":"Taller 4 calculo integral","descripcion":"Material de apoyo en Google Drive.","url":"https://drive.google.com/file/d/1MPUnOnB-nm8irUOr1mljbOS2XGCzEaLT/view"},
     {"materia":"Cálculo Integral","tema":"Parcial 4","tipo":"documento","titulo":"Fotos de ejercicios · Parcial 4","descripcion":"Carpeta con 2 imágenes de apoyo en Google Drive.","url":"https://drive.google.com/drive/folders/1kHjrVvOwy4iL2xJsk3kRhAaVxYo3imhd"},
