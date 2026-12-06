@@ -10,28 +10,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=natural-1">
+  <link rel="stylesheet" href="style.css?v=estudio-2">
   <script src="contenido.js?v=tutoriales-1" defer></script>
-  <script src="app.js?v=natural-1" defer></script>
+  <script src="app.js?v=estudio-2" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
 </head>
 <body>
   <a class="skip-link" id="saltar-contenido" href="#contenido">Ir al contenido</a>
   <aside class="sidebar">
-    <a class="brand" href="#inicio">
+    <a class="brand" aria-label="Al Tablero, inicio" href="#inicio">
       <img class="brand-mark" src="assets/al-tablero-marca.webp" alt="" width="48" height="48">
       <span>Al <b>Tablero</b></span>
     </a>
+    <button class="rail-toggle" aria-label="Menú compacto" aria-pressed="false" title="Menú compacto">☰</button>
     <nav class="site-nav" aria-label="Navegación principal">
-      <a href="#inicio" aria-current="page"><span aria-hidden="true">⌂</span>Inicio</a>
-      <a href="#tutoriales"><span aria-hidden="true">▶</span>Tutoriales</a>
-      <a href="#materias"><span aria-hidden="true">▦</span>Materias</a>
-      <a href="#materiales"><span aria-hidden="true">≡</span>Biblioteca</a>
-      <a href="#notas"><span aria-hidden="true">±</span>Notas</a>
-      <a href="#monitorias"><span aria-hidden="true">↗</span>Monitorías</a>
+      <a href="#inicio" aria-current="page" aria-label="Inicio" title="Inicio"><span aria-hidden="true">⌂</span><span class="nav-label">Inicio</span></a>
+      <a href="#tutoriales" aria-label="Tutoriales" title="Tutoriales"><span aria-hidden="true">▶</span><span class="nav-label">Tutoriales</span></a>
+      <a href="#materias" aria-label="Materias" title="Materias"><span aria-hidden="true">▦</span><span class="nav-label">Materias</span></a>
+      <a href="#materiales" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true">≡</span><span class="nav-label">Biblioteca</span></a>
+      <a href="#notas" aria-label="Notas" title="Notas"><span aria-hidden="true">±</span><span class="nav-label">Notas</span></a>
+      <a href="#monitorias" aria-label="Monitorías" title="Monitorías"><span aria-hidden="true">↗</span><span class="nav-label">Monitorías</span></a>
     </nav>
     <details class="channel-menu" id="canales" open>
-      <summary>Canales por materia</summary>
+      <summary>Por materia</summary>
       <nav id="canal-lista" aria-label="Canales de estudio"></nav>
     </details>
     <p class="sidebar-note">Iniciativa estudiantil independiente para estudiantes del ITM.</p>
@@ -39,14 +40,16 @@
 
   <main id="contenido" class="workspace" tabindex="-1">
     <section id="inicio" class="hero" data-pantalla aria-labelledby="hero-title">
-      <div class="hero-lead">
-        <h1 id="hero-title" tabindex="-1">Material para<br class="desktop-break"> tus clases.</h1>
-        <p class="hero-intro">Parciales, guías y tutoriales de matemáticas y física para estudiantes del ITM.</p>
         <form id="busqueda-portada" class="hero-search" action="#materiales" role="search" aria-label="Buscar en la biblioteca">
           <label class="sr-only" for="consulta-portada">Tema, materia o parcial</label>
           <input id="consulta-portada" type="search" placeholder="Ej. Cálculo integral, parcial 2" />
           <button type="submit">Buscar <span aria-hidden="true">↗</span></button>
         </form>
+      <div class="hero-lead">
+        <p class="cover-topic">Cálculo integral · Parcial 3</p>
+        <h1 id="hero-title" tabindex="-1">Practica para<br> el parcial.</h1>
+        <a class="cover-link" href="https://drive.google.com/file/d/1Px5Qf4o7uDCf5CyBtkhgXeOuPic7oRhM/view">Abrir parcial <span aria-hidden="true">↗</span></a>
+
       </div>
       <div class="shortcuts" id="accesos">
         <h2>Accesos rápidos</h2>
@@ -56,6 +59,10 @@
         <a href="#notas"><span class="shortcut-icon" aria-hidden="true">±</span><span>Calcular mi nota</span><span aria-hidden="true">→</span></a>
         <a href="#monitorias"><span class="shortcut-icon" aria-hidden="true">◷</span><span>Horarios de monitorías</span><span aria-hidden="true">→</span></a>
       </div>
+      <section class="study-shelf" aria-labelledby="study-heading">
+        <h2 id="study-heading">En la mesa de estudio</h2>
+        <div class="study-books"><a href="https://drive.google.com/file/d/1qgMVVBzAwrrphOwhSvQGnUmzHeYfcYwb/view"><span class="book-symbol" aria-hidden="true">∂</span><span>Cálculo Diferencial</span><strong>Parcial 4</strong></a><a href="https://drive.google.com/file/d/1Q862cKetqqwnKxd9k7IVFeDLxZTjbBj5/view"><span class="book-symbol" aria-hidden="true">↗</span><span>Geometría Vectorial</span><strong>Parcial 3 institucional</strong></a><a href="https://drive.google.com/file/d/1-Eafx7D6yEm0IGT7KdINCQStM1tyqsjW/view"><span class="book-symbol" aria-hidden="true">Σ</span><span>Matemáticas Básicas</span><strong>Parcial 4</strong></a></div>
+      </section>
     </section>
 
     <section id="tutoriales" data-pantalla class="section">
@@ -189,3 +196,4 @@
   </dialog>
 </body>
 </html>
+

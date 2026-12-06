@@ -275,3 +275,10 @@ if(Array.isArray(datos.horarios) && datos.horarios.length){$('horarios').innerHT
 if(https(datos.formulario)){const a=$('contacto');a.href=https(datos.formulario);a.target='_blank';a.rel='noopener noreferrer';a.hidden=false;}
 pintar();
 actualizarCanal();
+
+
+const menuCompacto = document.querySelector('.rail-toggle');
+menuCompacto.addEventListener('click', () => {
+  const compacto = document.body.classList.toggle('compact-menu');
+  menuCompacto.setAttribute('aria-pressed', String(compacto));
+});
