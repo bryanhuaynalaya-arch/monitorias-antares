@@ -6,6 +6,7 @@ const materias = [
   {nombre:'Cálculo Integral', tono:'gold', imagen:'calculo-integral', numero:'05', temas:['Integrales','Técnicas','Aplicaciones']},
   {nombre:'Física Mecánica', tono:'teal', imagen:'fisica-mecanica', numero:'06', temas:['Movimiento','Fuerzas','Energía']}
 ];
+const normalizar = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es').trim();
 const tipos = [['Todos','todos'],['Videos','video'],['Documentos','documento'],['Parciales','parcial']];
 const datos = window.CONTENIDO || {recursos:[],horarios:[],formulario:''};
 const $ = id => document.getElementById(id);
@@ -15,24 +16,53 @@ const youtubeId = value => {try {const u = new URL(value); if (['youtube.com','w
 let materia = 'Todas', tipo = 'todos', visibles = 12;
 $('materia-tarjetas').innerHTML = materias.map(m => `<button class="subject-card ${m.tono}" data-materia="${esc(m.nombre)}"><span class="subject-image"><img src="assets/${m.imagen}.webp" alt="" loading="lazy"></span><span class="subject-content"><span class="subject-top"><span class="subject-number">MATERIA ${m.numero}</span><span class="subject-arrow" aria-hidden="true">↗</span></span><strong>${m.nombre}</strong><span class="subject-topics">${m.temas.slice(0,3).join(' · ')}</span><span class="subject-bottom">Explorar recursos <span aria-hidden="true">→</span></span></span></button>`).join('');
 $('materia-filtro').innerHTML = ['Todas',...materias.map(m=>m.nombre)].map(n=>`<option>${esc(n)}</option>`).join('');
+$('tipos').innerHTML = tipos.map(([label, value]) =>
+  `<button type="button" data-tipo="${value}" aria-pressed="false">${label}</button>`
+).join('');
+
 function pintar(){
-  $('tipos').innerHTML = tipos.map(([label,value])=>`<button data-tipo="${value}" class="${tipo===value?'active':''}" aria-pressed="${tipo===value}">${label}</button>`).join('');
-  const q = $('busqueda').value.trim().toLocaleLowerCase('es');
+  $('tipos').querySelectorAll('[data-tipo]').forEach(button => {
+    const seleccionado = button.dataset.tipo === tipo;
+    button.classList.toggle('active', seleccionado);
+    button.setAttribute('aria-pressed', String(seleccionado));
+  });
+  const q = normalizar($('busqueda').value);
+  const palabras = q ? q.split(/\s+/) : [];
+  const hayFiltros = Boolean(q) || materia !== 'Todas' || tipo !== 'todos';
+  $('limpiar-filtros').hidden = !hayFiltros;
   const items = (Array.isArray(datos.recursos) ? datos.recursos : []).filter(r =>
     (materia === 'Todas' || r.materia === materia) && (tipo === 'todos' || r.tipo === tipo) &&
-    (!q || `${r.materia} ${r.tema} ${r.titulo} ${r.descripcion||''}`.toLocaleLowerCase('es').includes(q)) &&
+    palabras.every(palabra => normalizar(`${r.materia} ${r.tema} ${r.titulo} ${r.descripcion || ''}`).includes(palabra)) &&
     (r.tipo === 'video' ? youtubeId(r.url) : https(r.url))
   );
   $('recursos').innerHTML = items.slice(0,visibles).map(r => {const video = r.tipo === 'video'; const m = materias.find(x=>x.nombre===r.materia); const carpeta = r.url.includes('/folders/'); const label = r.tipo === 'parcial' ? 'Parcial de práctica' : video ? 'Video tutorial' : carpeta ? 'Carpeta de imágenes' : 'Documento'; return `<article class="resource-card"><div class="resource-cover ${m?.tono||'blue'}"><span class="resource-kind">${video?'▶':r.tipo==='parcial'?'✎':carpeta?'▦':'▤'}</span><span>${esc(r.materia)}</span></div><div class="resource-body"><span class="resource-meta">${esc(label)} · ${esc(r.tema)}</span><h3>${esc(r.titulo)}</h3><p>${esc(r.descripcion||'Material de estudio')}</p>${video?`<button class="resource-action" data-video="${youtubeId(r.url)}" data-title="${esc(r.titulo)}">Ver video <span aria-hidden="true">↗</span></button>`:`<a class="resource-action" href="${esc(https(r.url))}" target="_blank" rel="noopener noreferrer">Abrir ${carpeta?'carpeta':'material'} <span aria-hidden="true">↗</span></a>`}</div></article>`;}).join('');
-  $('contador-recursos').textContent = items.length ? `Mostrando ${Math.min(visibles,items.length)} de ${items.length} recursos` : '';
+  $('contador-recursos').textContent = items.length ? `Mostrando ${Math.min(visibles,items.length)} de ${items.length} recursos` : '0 recursos';
   $('mostrar-mas').hidden = items.length <= visibles;
   $('sin-resultados').hidden = items.length > 0;
-  $('empty-title').textContent = q ? 'No encontramos resultados' : 'Todavía no hay material aquí';
-  $('empty-copy').textContent = q ? 'Prueba con otra palabra o cambia los filtros.' : 'Próximamente publicaremos los primeros recursos. Estos son los temas de cada curso:';
+  $('empty-title').textContent = q || tipo !== 'todos' ? 'No encontramos resultados' : 'Todavía no hay material aquí';
+  $('empty-copy').textContent = q || tipo !== 'todos' ? 'Prueba con otra palabra o cambia los filtros.' : 'Próximamente publicaremos los primeros recursos. Estos son los temas de cada curso:';
   const sugeridas = materias.filter(m => materia === 'Todas' || m.nombre === materia);
   $('topic-suggestions').innerHTML = q ? '' : sugeridas.map(m => `<div class="topic-group"><strong>${esc(m.nombre)}</strong><div>${m.temas.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
 }
-$('materia-tarjetas').addEventListener('click', e => {const b=e.target.closest('[data-materia]'); if(!b)return; materia=b.dataset.materia; visibles=12; $('materia-filtro').value=materia; pintar(); $('materiales').scrollIntoView({behavior:'smooth'});});
+function aplicarMateria(nombre) {
+  materia = nombre;
+  tipo = 'todos';
+  visibles = 12;
+  $('busqueda').value = '';
+  $('materia-filtro').value = materia;
+  pintar();
+}
+$('materia-tarjetas').addEventListener('click', event => {
+  const tarjeta = event.target.closest('[data-materia]');
+  if (!tarjeta) return;
+  aplicarMateria(tarjeta.dataset.materia);
+  $('materiales-titulo').focus({preventScroll: true});
+  $('materiales').scrollIntoView();
+});
+$('limpiar-filtros').addEventListener('click', () => {
+  aplicarMateria('Todas');
+  $('busqueda').focus();
+});
 $('materia-filtro').addEventListener('change',e=>{materia=e.target.value;visibles=12;pintar();});
 $('busqueda').addEventListener('input',()=>{visibles=12;pintar();});
 $('tipos').addEventListener('click',e=>{const b=e.target.closest('[data-tipo]');if(!b)return;tipo=b.dataset.tipo;visibles=12;pintar();});
