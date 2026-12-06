@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171a31">
+  <meta name="theme-color" content="#131923">
   <meta name="description" content="Parciales, talleres y monitorías de matemáticas y física para estudiantes del ITM. Al Tablero es una iniciativa estudiantil independiente.">
   <title>Al Tablero | Biblioteca de estudio para estudiantes del ITM</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=calculadora-1">
+  <link rel="stylesheet" href="style.css?v=canales-1">
   <script src="contenido.js?v=tutoriales-1" defer></script>
-  <script src="app.js?v=tutoriales-1" defer></script>
+  <script src="app.js?v=canales-1" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
 </head>
 <body>
@@ -30,6 +30,10 @@
       <a href="#notas"><span aria-hidden="true">±</span>Notas</a>
       <a href="#monitorias"><span aria-hidden="true">↗</span>Monitorías</a>
     </nav>
+    <details class="channel-menu" id="canales" open>
+      <summary>Canales por materia</summary>
+      <nav id="canal-lista" aria-label="Canales de estudio"></nav>
+    </details>
     <p class="sidebar-note">Iniciativa estudiantil independiente para estudiantes del ITM.</p>
   </aside>
 
@@ -37,7 +41,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-lead">
         <p class="hero-context">Apoyo académico para estudiantes del ITM</p>
-        <h1 id="hero-title">Aprende a <em>tu ritmo.</em></h1>
+        <h1 id="hero-title">Tu espacio<br>para <em>estudiar.</em></h1>
         <p class="hero-intro">Videos paso a paso, ejercicios de práctica y parciales para estudiantes del ITM.</p>
         <form id="busqueda-portada" class="hero-search" action="#materiales" role="search" aria-label="Buscar en la biblioteca">
           <label class="sr-only" for="consulta-portada">Tema, materia o parcial</label>
