@@ -13,10 +13,15 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const https = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
 const youtubeId = value => {try {const u = new URL(value); if (['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)) {const id = u.pathname === '/watch' ? u.searchParams.get('v') : u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)?.[1]; return /^[\w-]{11}$/.test(id||'') ? id : null;} if (u.hostname === 'youtu.be') {const id=u.pathname.slice(1); return /^[\w-]{11}$/.test(id) ? id:null;}} catch {} return null;};
-const recursos = Array.isArray(datos.recursos) ? datos.recursos : [];
+const lessonData = [
+  ['area-integral','El área bajo una recta','Cálculo Integral','Integral definida'],
+  ['recta-tangente','La tangente a una parábola','Cálculo Diferencial','Derivadas']
+].map(([local,titulo,materia,tema]) => ({local,titulo,materia,tema,tipo:'video',duracion:'0:18',url:'assets/'+local+'.mp4'}));
+const recursos = [...lessonData, ...(Array.isArray(datos.recursos) ? datos.recursos : [])];
+const videoKey = recurso => lessonData.includes(recurso) ? recurso.local : youtubeId(recurso.url);
 const videos = new Map();
 for (const recurso of recursos) {
-  const id = recurso.tipo === 'video' && youtubeId(recurso.url);
+  const id = recurso.tipo === 'video' && videoKey(recurso);
   if (id && !videos.has(id)) videos.set(id, recurso);
 }
 
@@ -66,7 +71,7 @@ function pintar(){
   const items = recursos.filter(r =>
     (materia === 'Todas' || r.materia === materia) && (tipo === 'todos' || r.tipo === tipo) &&
     palabras.every(palabra => normalizar(`${r.materia} ${r.tema} ${r.titulo} ${r.descripcion || ''}`).includes(palabra)) &&
-    (r.tipo === 'video' ? youtubeId(r.url) : https(r.url))
+    (r.tipo === 'video' ? videoKey(r) : https(r.url))
   );
   $('recursos').innerHTML = items.slice(0, visibles).map(r => {
     const video = r.tipo === 'video';
@@ -79,7 +84,7 @@ function pintar(){
     const nombreAccion = esc(`${texto}: ${r.titulo}`);
     const contenidoAccion = `${texto} <span aria-hidden="true">↗</span>`;
     const accion = video
-      ? `<button class="resource-action" type="button" aria-label="${nombreAccion}" data-video="${youtubeId(r.url)}">${contenidoAccion}</button>`
+      ? `<button class="resource-action" type="button" aria-label="${nombreAccion}" data-video="${videoKey(r)}">${contenidoAccion}</button>`
       : `<a class="resource-action" aria-label="${nombreAccion}" href="${esc(https(r.url))}" target="_blank" rel="noopener noreferrer">${contenidoAccion}</a>`;
 
     return `<article class="resource-row">
@@ -184,13 +189,18 @@ function pintarTutoriales() {
   const lista = videosDeMateria();
   $('video-vacio').hidden = lista.length !== 0;
   $('video-vacio-titulo').textContent = videos.size ? 'Aún no hay tutoriales de esta materia' : 'Los primeros tutoriales se publicarán aquí';
-  $('video-catalogo').innerHTML = lista.map(([id, video]) => {
+  $('video-catalogo').innerHTML = lista.map(tarjetaVideo).join('');
+  mostrarProgreso(lista);
+}
+
+function tarjetaVideo([id, video]) {
     const curso = materias.find(item => item.nombre === video.materia);
     const duracion = typeof video.duracion === 'string' ? video.duracion.trim() : '';
     return `<article class="video-card ${curso?.tono || 'algebra'}">
       <button type="button" data-video="${id}" aria-label="Ver tutorial: ${esc(video.titulo)}">
         <span class="video-art" aria-hidden="true">
-          <span class="video-glyph">${esc(curso?.simbolo || '▶')}</span>
+          <img loading="lazy" alt="" src="${video.local ? 'assets/'+id+'.webp' : 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}">
+          <span class="category-tag">${esc(video.materia)}</span>
           <span class="video-play">▶</span>
           ${duracion ? `<span class="video-time">${esc(duracion)}</span>` : ''}
         </span>
@@ -199,9 +209,9 @@ function pintarTutoriales() {
         <span class="video-seen"${vistos.has(id) ? '' : ' hidden'}>✓ Visto</span>
       </button>
     </article>`;
-  }).join('');
-  mostrarProgreso(lista);
 }
+$('home-videos').innerHTML = [...videos].slice(0,3).map(tarjetaVideo).join('');
+$('home-videos').addEventListener('click', abrirVideo);
 
 function actualizarBotonVisto() {
   const visto = vistos.has(videoActivo);
@@ -217,8 +227,18 @@ function abrirVideo(event) {
 
   videoActivo = id;
   $('video-title').textContent = video.titulo;
+  $('video-externo').hidden = Boolean(video.local);
+  if (video.local) {
+    const player = document.createElement('video');
+    player.controls = true;
+    player.autoplay = true;
+    player.playsInline = true;
+    player.src = video.url;
+    $('video-frame').replaceChildren(player);
+  } else {
   $('video-externo').href = `https://www.youtube.com/watch?v=${id}`;
   $('video-frame').innerHTML = `<iframe title="${esc(video.titulo)}" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  }
   actualizarBotonVisto();
   $('video-dialog').showModal();
 }
@@ -244,7 +264,7 @@ $('video-completado').addEventListener('click', () => {
   }
   actualizarBotonVisto();
   mostrarProgreso(videosDeMateria());
-  $('video-catalogo').querySelectorAll('[data-video]').forEach(boton => {
+  document.querySelectorAll('.video-card [data-video]').forEach(boton => {
     if (boton.dataset.video === videoActivo) boton.querySelector('.video-seen').hidden = !vistos.has(videoActivo);
   });
 });

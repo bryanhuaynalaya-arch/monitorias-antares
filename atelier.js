@@ -1,6 +1,6 @@
 // Superficies paramétricas para las portadas de matemáticas.
 (() => {
-  const covers = document.querySelectorAll('.study-books a');
+  const covers = document.querySelectorAll('.exam-tile');
   const feature = document.querySelector('.hero-lead');
   const title = feature.querySelector('h1');
   const topic = feature.querySelector('.cover-topic');
@@ -10,9 +10,9 @@
   const next = feature.querySelector('[data-step="1"]');
   const slides = [
     {name: 'Cálculo Integral', exam: 'Parcial 3', href: link.href},
-    ...Array.from(covers, a => ({name: a.querySelector('.book-name').textContent, exam: a.querySelector('strong').textContent, href: a.href}))
+    ...Array.from(covers, a => ({name: a.querySelector('h3').textContent, exam: a.querySelector('p').textContent, href: a.dataset.view}))
   ];
-  const palettes = [[168,203],[25,342],[244,185],[311,32]];
+  const palettes = [[135,210],[25,342],[244,185],[311,32]];
   const tau = Math.PI * 2;
   const {sin, cos} = Math;
 
@@ -25,6 +25,12 @@
     frame = requestAnimationFrame(() => { frame = 0; draw(model); });
   }
   function point(type, u, v, width) {
+    if (type === 0) {
+      // Trefoil: two revolutions around the torus, three around its tube.
+      const r = .92 + .42*cos(3*u);
+      const tube = .19*width;
+      return [(r+tube*cos(v))*cos(2*u), (r+tube*cos(v))*sin(2*u), .55*sin(3*u)+tube*sin(v)];
+    }
     if (type === 2) {
       const w = .64 * width * (v / Math.PI - 1);
       return [(1.15 + w*cos(u/2))*cos(u), (1.15 + w*cos(u/2))*sin(u), w*sin(u/2)];
@@ -120,8 +126,9 @@
   function show(index) {
     current = (index + slides.length) % slides.length;
     const slide = slides[current];
-    title.textContent = slide.name;
-    topic.textContent = slide.exam;
+    const exam = document.createElement('em');
+    exam.textContent = '– '+slide.exam;
+    title.replaceChildren(slide.name+' ', exam);
     link.href = slide.href;
     counter.textContent = (current+1)+' / '+slides.length;
     feature.dataset.tone = current;
