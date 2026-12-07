@@ -3,78 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17151a">
+  <meta name="theme-color" content="#142c25">
   <meta name="description" content="Parciales, talleres y monitorías de matemáticas y física para estudiantes del ITM. Al Tablero es una iniciativa estudiantil independiente.">
   <title>Al Tablero | Biblioteca de estudio para estudiantes del ITM</title>
   <link rel="icon" href="assets/esfera-armilar.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@450;550&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=sello-armilar">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,450;0,550;0,650;1,450&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=biblioteca-2">
   <script src="contenido.js?v=tutoriales-1" defer></script>
-  <script src="app.js?v=aula-1" defer></script>
+  <script src="app.js?v=biblioteca-2" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
-  <script src="atelier.js?v=orbita-1" defer></script>
+  <script src="atelier.js?v=biblioteca-2" defer></script>
 </head>
 <body>
   <a class="skip-link" id="saltar-contenido" href="#contenido">Ir al contenido</a>
-  <aside class="sidebar">
-    <a class="brand" aria-label="Al Tablero, inicio" href="#inicio">
-      <img class="brand-mark" src="assets/sello-armilar.webp" alt="" width="48" height="48">
-      <span>Al <b>Tablero</b></span>
-    </a>
-    <button class="rail-toggle" aria-label="Menú compacto" aria-pressed="false" title="Menú compacto">☰</button>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="#inicio" aria-current="page" aria-label="Inicio" title="Inicio"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10H15v-6H9v6H3z"/></svg></span><span class="nav-label">Inicio</span></a>
-      <a href="#tutoriales" aria-label="Tutoriales" title="Tutoriales"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v14H4z M10 9l5 3-5 3z"/></svg></span><span class="nav-label">Tutoriales</span></a>
-      <a href="#materias" aria-label="Materias" title="Materias"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4h8v7H3z M14 4h7v7h-7z M3 14h8v7H3z M14 14h7v7h-7z"/></svg></span><span class="nav-label">Materias</span></a>
-      <a href="#materiales" aria-label="Biblioteca" title="Biblioteca"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4h4v16H3z M10 4h4v16h-4z M16 5l3-1 3 15-3 1z"/></svg></span><span class="nav-label">Biblioteca</span></a>
-      <a href="#notas" aria-label="Notas" title="Notas"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 2h14v20H5z M8 6h8 M8 11h2 M14 11h2 M8 16h2 M14 16h2"/></svg></span><span class="nav-label">Notas</span></a>
-      <a href="#monitorias" aria-label="Monitorías" title="Monitorías"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 5h18v13H9l-5 3v-3H3z M7 10h10"/></svg></span><span class="nav-label">Monitorías</span></a>
-    </nav>
-    <details class="channel-menu" id="canales">
-      <summary>Por materia</summary>
-      <nav id="canal-lista" aria-label="Canales de estudio"></nav>
-    </details>
-    <p class="sidebar-note">Iniciativa estudiantil independiente para estudiantes del ITM.</p>
-  </aside>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" aria-label="Al Tablero, inicio" href="#inicio">
+        <img src="assets/sello-armilar.webp" alt="" width="48" height="48">
+        <span>Al Tablero<small>Biblioteca estudiantil</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#inicio" aria-current="page">Inicio</a>
+        <a href="#materias">Materias</a>
+        <a href="#materiales">Biblioteca</a>
+        <a href="#tutoriales">Tutoriales</a>
+        <a href="#notas">Notas</a>
+        <a class="nav-tutoring" href="#monitorias">Monitorías <span class="icon-arrow" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+  </header>
 
   <main id="contenido" class="workspace" tabindex="-1">
-    <section id="inicio" class="hero" data-pantalla aria-labelledby="hero-title">
-        <form id="busqueda-portada" class="hero-search" action="#materiales" role="search" aria-label="Buscar en la biblioteca">
-          <label class="sr-only" for="consulta-portada">Tema, materia o parcial</label>
-          <input id="consulta-portada" type="search" placeholder="Ej. Cálculo integral, parcial 2" />
-          <button type="submit">Buscar <span aria-hidden="true">↗</span></button>
-        </form>
-      <div class="hero-lead" data-tone="0" role="region" aria-label="Parciales destacados">
-        <figure class="cover-plot"><img src="assets/diagrama-integral.webp" width="1116" height="630" alt="Ocho rectángulos aproximan el área bajo la curva de velocidad v(t) = t²."><figcaption>v(t) = t² · De 0 a 2 s, el desplazamiento es 8/3 m.</figcaption></figure>
-        <p class="cover-topic">Parcial destacado</p>
-        <h1 id="hero-title" tabindex="-1">Cálculo Integral <em>Parcial 3</em></h1>
-        <a class="cover-link" href="https://drive.google.com/file/d/1Px5Qf4o7uDCf5CyBtkhgXeOuPic7oRhM/view">Abrir parcial <span aria-hidden="true">↗</span></a>
-        <div class="cover-controls"><button type="button" data-step="-1" aria-label="Parcial anterior">←</button><output aria-live="polite">1 / 4</output><button type="button" data-step="1" aria-label="Parcial siguiente">→</button></div>
+    <section id="inicio" data-pantalla aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Biblioteca de estudio para el ITM</p>
+          <h1 id="hero-title" tabindex="-1">Matemáticas<br> <em>y física.</em></h1>
+          <p>Encuentra parciales anteriores, talleres y videotutoriales para preparar tus próximos exámenes.</p>
+          <form id="busqueda-portada" class="hero-search" action="#materiales" role="search" aria-label="Buscar en la biblioteca">
+            <label class="sr-only" for="consulta-portada">Buscar tema, materia o parcial</label>
+            <input id="consulta-portada" type="search" placeholder="Ej. Cálculo integral, parcial 2">
+            <button type="submit">Buscar <span class="icon-arrow" aria-hidden="true"></span></button>
+          </form>
+          <div class="quick-links" id="accesos">
+            <a href="#materiales" data-recurso-tipo="parcial">Parciales</a>
+            <a href="#materiales" data-recurso-tipo="documento">Talleres y guías</a>
+            <a href="#tutoriales">Ver tutoriales</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="figure-header"><span>Cálculo Integral</span><span>Área bajo la curva</span></div>
+          <canvas id="integral-plot" width="920" height="600" role="img" aria-label="Gráfica de y igual a x al cuadrado entre cero y dos. Ocho rectángulos con el extremo derecho aproximan el área."></canvas>
+          <figcaption>
+            <span class="formula" aria-label="Integral de cero a dos de x al cuadrado, igual a ocho tercios">∫<sub>0</sub><sup>2</sup> x² dx = 8/3</span>
+            <a href="#materias/calculo-integral/parcial-3">Ver Parcial 3 <span class="icon-arrow" aria-hidden="true"></span></a>
+          </figcaption>
+        </figure>
+      </div>
 
-      </div>
-      <div class="shortcuts" id="accesos">
-        <h2>Accesos rápidos</h2>
-        <a href="#tutoriales"><span class="shortcut-icon" aria-hidden="true">▶</span><span>Explorar tutoriales</span><span aria-hidden="true">→</span></a>
-        <a href="#materiales" data-recurso-tipo="parcial"><span class="shortcut-icon" aria-hidden="true">✎</span><span>Parciales de práctica</span><span aria-hidden="true">→</span></a>
-        <a href="#materiales" data-recurso-tipo="documento"><span class="shortcut-icon" aria-hidden="true">▤</span><span>Talleres y documentos</span><span aria-hidden="true">→</span></a>
-        <a href="#notas"><span class="shortcut-icon" aria-hidden="true">±</span><span>Calcular mi nota</span><span aria-hidden="true">→</span></a>
-        <a href="#monitorias"><span class="shortcut-icon" aria-hidden="true">◷</span><span>Horarios de monitorías</span><span aria-hidden="true">→</span></a>
-      </div>
-      <section class="study-shelf" aria-labelledby="study-heading">
-        <div class="shelf-head"><h2 id="study-heading">Parciales anteriores</h2><a href="#materiales">Ver biblioteca →</a></div>
-        <div class="exam-grid"><article class="exam-tile" data-view="https://drive.google.com/file/d/1NJwY868McZfN-eDVwz8LhCgnRJ6n9p7Q/view"><div class="exam-meta"><span class="file-mark">PDF</span><time>2024-2</time></div><h3>Física Mecánica</h3><p>Parcial 3 · Tema A</p><a href="https://drive.google.com/uc?export=download&amp;id=1NJwY868McZfN-eDVwz8LhCgnRJ6n9p7Q">Descargar PDF <span aria-hidden="true">↓</span></a></article><article class="exam-tile" data-view="https://drive.google.com/file/d/1GmUeVYc4gTVOIa4wnx5BW3RMEIadZqOn/view"><div class="exam-meta"><span class="file-mark">PDF</span><time>2023-2</time></div><h3>Cálculo Diferencial</h3><p>Parcial 1 · Tema 1</p><a href="https://drive.google.com/uc?export=download&amp;id=1GmUeVYc4gTVOIa4wnx5BW3RMEIadZqOn">Descargar PDF <span aria-hidden="true">↓</span></a></article><article class="exam-tile" data-view="https://drive.google.com/file/d/1lFVfT8iXljOcn_a7NKG7M6pD8vaGzNvz/view"><div class="exam-meta"><span class="file-mark">PDF</span><time>2024-2</time></div><h3>Física Mecánica</h3><p>Parcial 3 · Tema 2</p><a href="https://drive.google.com/uc?export=download&amp;id=1lFVfT8iXljOcn_a7NKG7M6pD8vaGzNvz">Descargar PDF <span aria-hidden="true">↓</span></a></article></div>
+      <section class="home-shelf" aria-labelledby="materias-portada">
+        <div class="section-head shelf-head">
+          <div><h2 id="materias-portada">Explora por materia</h2><p>Abre una materia para ver sus parciales y material de apoyo.</p></div>
+          <a class="text-link" href="#materiales">Abrir biblioteca <span class="icon-arrow" aria-hidden="true"></span></a>
+        </div>
+        <div id="materia-portada" class="subject-grid"></div>
       </section>
-      <section class="study-shelf" aria-labelledby="tutorial-heading">
-        <div class="shelf-head"><h2 id="tutorial-heading">Videotutoriales</h2><a href="#tutoriales">Ver todos →</a></div>
+      <section class="home-shelf" aria-labelledby="tutorial-heading">
+        <div class="section-head shelf-head">
+          <h2 id="tutorial-heading">Videotutoriales</h2>
+          <a class="text-link" href="#tutoriales">Ver todos <span class="icon-arrow" aria-hidden="true"></span></a>
+        </div>
         <div id="home-videos" class="video-grid"></div>
       </section>
     </section>
 
     <section id="tutoriales" data-pantalla class="section">
       <div class="section-head">
-        <h2 tabindex="-1">Tutoriales</h2>
+        <h1 tabindex="-1">Tutoriales</h1>
         <label class="tutorial-select" for="video-materia">Materia <select id="video-materia"></select></label>
       </div>
       <div class="tutorial-layout">
@@ -87,7 +94,7 @@
           <div id="video-vacio" class="video-empty" hidden>
             <h3 id="video-vacio-titulo">Los tutoriales se publicarán aquí</h3>
             <p>Mientras tanto, puedes practicar con los parciales y las guías.</p>
-            <a id="video-material" href="#materiales">Ver material de apoyo <span aria-hidden="true">↗</span></a>
+            <a id="video-material" href="#materiales">Ver material de apoyo <span class="icon-arrow" aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -95,15 +102,28 @@
 
     <section id="materias" data-pantalla class="section">
       <div class="section-head">
-        <h2 tabindex="-1">Materias</h2>
+        <h1 tabindex="-1">Materias</h1>
         <p>Selecciona un curso para ver sus recursos.</p>
       </div>
       <div id="materia-tarjetas" class="subject-grid"></div>
     </section>
 
+    <section id="curso" data-pantalla class="section" aria-labelledby="curso-titulo">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="#materias">Materias</a><span aria-hidden="true">/</span><span id="curso-ruta" aria-current="page"></span></nav>
+      <div id="curso-cabecera" class="course-heading">
+        <div>
+          <h1 id="curso-titulo" tabindex="-1"></h1>
+          <p id="curso-temas"></p>
+        </div>
+        <img id="curso-ilustracion" alt="" width="360" height="200">
+      </div>
+      <nav id="curso-filtros" class="filter-pills course-filters" aria-label="Parciales de la materia"></nav>
+      <div id="curso-recursos"></div>
+    </section>
+
     <section id="materiales" data-pantalla class="section">
       <div class="section-head">
-        <h2 id="materiales-titulo" tabindex="-1">Biblioteca</h2>
+        <h1 id="materiales-titulo" tabindex="-1">Biblioteca</h1>
         <p>Busca por tema o combina los filtros.</p>
       </div>
       <div class="library">
@@ -128,15 +148,15 @@
             <p id="empty-copy">Próximamente publicaremos los primeros recursos.</p>
             <div id="topic-suggestions" class="topic-suggestions"></div>
           </div>
-          <button id="mostrar-mas" class="more-button" type="button" hidden>Mostrar más recursos <span aria-hidden="true">↓</span></button>
+          <button id="mostrar-mas" class="more-button" type="button" hidden>Mostrar más recursos <span class="icon-arrow icon-down" aria-hidden="true"></span></button>
         </div>
       </div>
-      <p class="library-note">Material compartido para uso académico y personal. <a href="https://docs.google.com/document/d/1-Y_70zsEphKG5z8BOYu836AIRoQxl25PCgGbtWYi5-o" target="_blank" rel="noopener noreferrer">Lee el aviso de uso ↗</a> · <a href="https://drive.google.com/drive/folders/1BXZUxeSngRr7V2_qlkdotH4i8S8XUJqI" target="_blank" rel="noopener noreferrer">Explora la carpeta completa ↗</a></p>
+      <p class="library-note">Material compartido para uso académico y personal. <a href="https://docs.google.com/document/d/1-Y_70zsEphKG5z8BOYu836AIRoQxl25PCgGbtWYi5-o" target="_blank" rel="noopener noreferrer">Lee el aviso de uso</a> · <a href="https://drive.google.com/drive/folders/1BXZUxeSngRr7V2_qlkdotH4i8S8XUJqI" target="_blank" rel="noopener noreferrer">Explora la carpeta completa</a></p>
     </section>
 
     <section id="notas" data-pantalla class="section">
       <div class="section-head">
-        <h2 tabindex="-1">Calculadora de notas</h2>
+        <h1 tabindex="-1">Calculadora de notas</h1>
         <p>Escala de 0 a 5</p>
       </div>
       <form id="calculadora-notas" class="grade-calculator" novalidate>
@@ -176,29 +196,31 @@
 
     <section id="monitorias" data-pantalla class="section tutoring">
       <div>
-        <h2 tabindex="-1">Monitorías gratuitas</h2>
+        <h1 tabindex="-1">Monitorías gratuitas</h1>
         <p>Sesiones de apoyo para estudiantes del ITM.</p>
-        <a id="contacto" class="solid-button" href="#monitorias" hidden>Solicitar monitoría <span aria-hidden="true">↗</span></a>
+        <a id="contacto" class="solid-button" href="#monitorias" hidden>Solicitar monitoría <span class="icon-arrow" aria-hidden="true"></span></a>
       </div>
       <div id="horarios" class="schedule-list"></div>
     </section>
 
     <noscript>Activa JavaScript para buscar o consulta la <a href="https://drive.google.com/drive/folders/1BXZUxeSngRr7V2_qlkdotH4i8S8XUJqI">carpeta de materiales en Drive</a>.</noscript>
     <footer class="footer">
-      <span>Al Tablero · Iniciativa estudiantil independiente</span>
-      <a href="#inicio">Ir al inicio <span aria-hidden="true">↗</span></a>
+      <div><a class="footer-brand" href="#inicio">Al Tablero</a><p>Iniciativa estudiantil independiente para el ITM.</p></div>
+      <nav aria-label="Enlaces del pie de página">
+        <a href="#materiales">Biblioteca</a><a href="#tutoriales">Tutoriales</a><a href="#monitorias">Monitorías</a>
+      </nav>
     </footer>
   </main>
 
   <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-title">
     <div class="video-dialog-head">
       <strong id="video-title"></strong>
-      <button id="video-close" type="button" aria-label="Cerrar video">✕</button>
+      <button id="video-close" type="button" aria-label="Cerrar video">×</button>
     </div>
     <div class="video-frame" id="video-frame"></div>
     <div class="player-tools">
       <button id="video-completado" type="button" aria-pressed="false">Marcar como visto</button>
-      <a id="video-externo" target="_blank" rel="noopener noreferrer">Abrir en YouTube <span aria-hidden="true">↗</span></a>
+      <a id="video-externo" target="_blank" rel="noopener noreferrer">Abrir en YouTube <span class="icon-arrow" aria-hidden="true"></span></a>
     </div>
   </dialog>
 </body>

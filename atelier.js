@@ -1,41 +1,59 @@
-// Cada portada relaciona una materia con una lectura de la gráfica.
+// La ilustración dibuja y = x² y su suma de Riemann por la derecha.
 (() => {
-  const covers = document.querySelectorAll('.exam-tile');
-  const feature = document.querySelector('.hero-lead');
-  const title = feature.querySelector('h1');
-  const link = feature.querySelector('.cover-link');
-  const counter = feature.querySelector('output');
-  const previous = feature.querySelector('[data-step="-1"]');
-  const next = feature.querySelector('[data-step="1"]');
-  const slides = [
-    {name: 'Cálculo Integral', exam: 'Parcial 3', href: link.href},
-    ...Array.from(covers, a => ({name: a.querySelector('h3').textContent, exam: a.querySelector('p').textContent, href: a.dataset.view}))
-  ];
-  const illustrations = [
-    ['integral','Ocho rectángulos aproximan el área bajo la curva de velocidad v(t) = t².','v(t) = t² · De 0 a 2 s, el desplazamiento es 8/3 m.'],
-    ['movimiento','Las posiciones a intervalos iguales de tiempo están cada vez más separadas.','x(t) = t² · En intervalos iguales recorre distancias cada vez mayores.'],
-    ['pendiente','Una recta tangente toca la curva de posición en el punto (1, 1).','x(t) = t² · La pendiente en t = 1 s da una velocidad de 2 m/s.']
-  ];
-  let current = 0;
-  function show(index) {
-    current = (index + slides.length) % slides.length;
-    const slide = slides[current];
-    const exam = document.createElement('em');
-    exam.textContent = slide.exam;
-    title.replaceChildren(slide.name + ' ', exam);
-    const [graphic, alt, caption] = illustrations[[0,1,2,1][current]];
-    const image = feature.querySelector('figure img');
-    image.src = 'assets/diagrama-' + graphic + '.webp';
-    image.alt = alt;
-    feature.querySelector('figcaption').textContent = caption;
-    link.href = slide.href;
-    counter.textContent = (current + 1) + ' / ' + slides.length;
+  const canvas = document.getElementById('integral-plot');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const left = 58;
+  const bottom = 514;
+  const x = value => left + value * 365;
+  const y = value => bottom - value * 105;
+  const line = (x1, y1, x2, y2) => {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  };
+
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#446057';
+  for (let i = 0; i <= 8; i++) line(x(i / 4), y(0), x(i / 4), y(4.35));
+  for (let i = 0; i <= 8; i++) line(x(0), y(i / 2), x(2.18), y(i / 2));
+
+  for (let i = 1; i <= 8; i++) {
+    const end = i / 4;
+    const top = y(end ** 2);
+    const width = x(end) - x(end - 0.25);
+    ctx.fillStyle = 'rgba(226,178,107,0.30)';
+    ctx.strokeStyle = '#b9955e';
+    ctx.fillRect(x(end - 0.25), top, width, bottom - top);
+    ctx.strokeRect(x(end - 0.25), top, width, bottom - top);
   }
-  previous.addEventListener('click', () => show(current - 1));
-  next.addEventListener('click', () => show(current + 1));
-  feature.addEventListener('keydown', event => {
-    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    show(current + (event.key === 'ArrowRight' ? 1 : -1));
-  });
+
+  ctx.strokeStyle = '#b2c0aa';
+  ctx.lineWidth = 2;
+  line(x(0), y(0), x(2.18), y(0));
+  line(x(0), y(0), x(0), y(4.35));
+
+  ctx.strokeStyle = '#f8ce87';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(x(0), y(0));
+  for (let i = 1; i <= 106; i++) {
+    const point = i / 50;
+    ctx.lineTo(x(point), y(point ** 2));
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = '#c9d6c6';
+  ctx.font = '27px system-ui';
+  ctx.fillText('0', x(0) - 25, y(0) + 36);
+  ctx.fillText('1', x(1) - 7, y(0) + 36);
+  ctx.fillText('2', x(2) - 7, y(0) + 36);
+  ctx.fillText('4', x(0) - 27, y(4) + 9);
+  ctx.fillText('x', x(2.18) + 10, y(0) + 9);
+  ctx.fillText('y', x(0) - 7, y(4.35) - 17);
+  ctx.font = 'italic 39px Georgia';
+  ctx.fillStyle = '#ffdb9c';
+  ctx.fillText('y = x²', x(1.36), y(4.05));
 })();

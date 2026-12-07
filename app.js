@@ -1,12 +1,14 @@
 const materias = [
-  {nombre:'Matemáticas Básicas', tono:'algebra', simbolo:'x²', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
-  {nombre:'Geometría Vectorial', tono:'geometria', simbolo:'v⃗', temas:['Vectores','Rectas','Planos']},
-  {nombre:'Cálculo Diferencial', tono:'diferencial', simbolo:'f′', temas:['Límites','Derivadas','Aplicaciones']},
-  {nombre:'Álgebra Lineal', tono:'lineal', simbolo:'[A]', temas:['Matrices','Sistemas','Espacios vectoriales']},
-  {nombre:'Cálculo Integral', tono:'integral', simbolo:'∫', temas:['Integrales','Técnicas','Aplicaciones']},
-  {nombre:'Física Mecánica', tono:'fisica', simbolo:'F', temas:['Movimiento','Fuerzas','Energía']}
+  {nombre:'Matemáticas Básicas', tono:'algebra', imagen:'matematicas.webp', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
+  {nombre:'Geometría Vectorial', tono:'geometria', imagen:'geometria.webp', temas:['Vectores','Rectas','Planos']},
+  {nombre:'Cálculo Diferencial', tono:'diferencial', imagen:'calculo.webp', temas:['Límites','Derivadas','Aplicaciones']},
+  {nombre:'Álgebra Lineal', tono:'lineal', imagen:'algebra-lineal.webp', temas:['Matrices','Sistemas','Espacios vectoriales']},
+  {nombre:'Cálculo Integral', tono:'integral', imagen:'fisica-mecanica.webp', temas:['Integrales','Técnicas','Aplicaciones']},
+  {nombre:'Física Mecánica', tono:'fisica', imagen:'calculo-integral.webp', temas:['Movimiento','Fuerzas','Energía']}
 ];
 const normalizar = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es').trim();
+const identificador = texto => normalizar(texto).replace(/[^a-z0-9]+/g, '-');
+const enlaceMateria = curso => `#materias/${identificador(curso.nombre)}`;
 const tipos = [['Todos','todos'],['Videos','video'],['Documentos','documento'],['Parciales','parcial']];
 const datos = window.CONTENIDO || {recursos:[],horarios:[],formulario:''};
 const $ = id => document.getElementById(id);
@@ -36,66 +38,76 @@ try {
 
 let materia = 'Todas', tipo = 'todos', visibles = 12;
 let videoActivo = null;
-$('materia-tarjetas').innerHTML = materias.map(m => `
-  <button class="subject-card ${m.tono}" type="button" data-materia="${esc(m.nombre)}">
-    <span class="subject-symbol" aria-hidden="true">${esc(m.simbolo)}</span>
+const tarjetas = materias.map(curso => `
+  <a class="subject-card ${curso.tono}" href="${enlaceMateria(curso)}">
+    <img src="assets/${curso.imagen}" width="380" height="190" alt="" loading="lazy">
     <span class="subject-info">
-      <strong>${esc(m.nombre)}</strong>
-      <span>${m.temas.slice(0, 3).map(esc).join(' · ')}</span>
+      <strong>${esc(curso.nombre)}</strong>
+      <span>${curso.temas.slice(0, 3).map(esc).join(' · ')}</span>
     </span>
-    <span class="subject-arrow" aria-hidden="true">↗</span>
-  </button>`
-).join('');
-const opcionesMateria = ['Todas', ...materias.map(m => m.nombre)].map(n => `<option>${esc(n)}</option>`).join('');
+    <span class="subject-arrow" aria-hidden="true"><span class="icon-arrow"></span></span>
+  </a>
+`).join('');
+$('materia-portada').innerHTML = tarjetas;
+$('materia-tarjetas').innerHTML = tarjetas;
+
+const opcionesMateria = ['Todas', ...materias.map(curso => curso.nombre)]
+  .map(nombre => `<option>${esc(nombre)}</option>`).join('');
 $('materia-filtro').innerHTML = opcionesMateria;
 $('video-materia').innerHTML = opcionesMateria;
-$('canal-lista').innerHTML = materias.map(m =>
-  `<button type="button" data-canal="${esc(m.nombre)}" aria-pressed="false">
-    <span aria-hidden="true">#</span>${esc(m.nombre)}
-  </button>`
-).join('');
 $('tipos').innerHTML = tipos.map(([label, value]) =>
   `<button type="button" data-tipo="${value}" aria-pressed="false">${label}</button>`
 ).join('');
 
+function recursoDisponible(recurso) {
+  return recurso.tipo === 'video' ? videoKey(recurso) : https(recurso.url);
+}
+
+function tarjetaRecurso(r, mostrarMateria = true) {
+  const video = r.tipo === 'video';
+  const parcial = r.tipo === 'parcial';
+  const carpeta = r.url.includes('/folders/');
+  const curso = materias.find(m => m.nombre === r.materia);
+  const formato = video ? 'Video' : parcial ? 'Parcial' : carpeta ? 'Carpeta' : 'Documento';
+  const simbolo = video ? 'VID' : parcial ? 'PDF' : carpeta ? 'DIR' : 'DOC';
+  const titulo = String(r.titulo).replace(/_+/g, ' ');
+  const texto = video ? 'Ver video' : parcial ? 'Abrir parcial' : carpeta ? 'Abrir carpeta' : 'Abrir material';
+  const nombreAccion = esc(`${texto}: ${titulo}`);
+  const contenidoAccion = `${texto} <span class="icon-arrow" aria-hidden="true"></span>`;
+  const accion = video
+    ? `<button class="resource-action" type="button" aria-label="${nombreAccion}" data-video="${videoKey(r)}">${contenidoAccion}</button>`
+    : `<a class="resource-action" aria-label="${nombreAccion}" href="${esc(https(r.url))}" target="_blank" rel="noopener noreferrer">${contenidoAccion}</a>`;
+
+  const archivo = parcial && https(r.url).match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);
+  const descarga = archivo ? `<a class="resource-action download-action" aria-label="Descargar PDF: ${esc(titulo)}" href="https://drive.google.com/uc?export=download&amp;id=${archivo[1]}">Descargar PDF <span class="icon-arrow icon-down" aria-hidden="true"></span></a>` : '';
+
+  return `<article class="resource-row">
+    <span class="resource-symbol ${curso?.tono || 'algebra'}" aria-hidden="true">${simbolo}</span>
+    <div class="resource-info">
+      <h3>${esc(titulo)}</h3>
+      <p>${[mostrarMateria && r.materia, r.tema, formato].filter(Boolean).map(esc).join(' · ')}</p>
+    </div>
+    <div class="resource-actions">${accion}${descarga}</div>
+  </article>`;
+}
+
 function pintar(){
   $('tipos').querySelectorAll('[data-tipo]').forEach(button => {
     const seleccionado = button.dataset.tipo === tipo;
-    button.classList.toggle('active', seleccionado);
     button.setAttribute('aria-pressed', String(seleccionado));
   });
-  const q = normalizar($('busqueda').value);
-  const palabras = q ? q.split(/\s+/) : [];
+  const q = normalizar($('busqueda').value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const parcial = q.match(/\bparcial \d+\b/)?.[0];
+  const palabras = (parcial ? q.replace(parcial, '') : q).split(/\s+/).filter(Boolean);
   const hayFiltros = Boolean(q) || materia !== 'Todas' || tipo !== 'todos';
   $('limpiar-filtros').hidden = !hayFiltros;
   const items = recursos.filter(r =>
     (materia === 'Todas' || r.materia === materia) && (tipo === 'todos' || r.tipo === tipo) &&
+    (!parcial || normalizar(r.tema).match(/^parcial \d+\b/)?.[0] === parcial) &&
     palabras.every(palabra => normalizar(`${r.materia} ${r.tema} ${r.titulo} ${r.descripcion || ''}`).includes(palabra)) &&
-    (r.tipo === 'video' ? videoKey(r) : https(r.url))
+    recursoDisponible(r)
   );
-  $('recursos').innerHTML = items.slice(0, visibles).map(r => {
-    const video = r.tipo === 'video';
-    const parcial = r.tipo === 'parcial';
-    const carpeta = r.url.includes('/folders/');
-    const curso = materias.find(m => m.nombre === r.materia);
-    const formato = video ? 'Video' : parcial ? 'Parcial' : carpeta ? 'Carpeta' : 'Documento';
-    const simbolo = video ? '▶' : parcial ? '✎' : carpeta ? '▦' : '▤';
-    const texto = video ? 'Ver video' : carpeta ? 'Abrir carpeta' : 'Abrir material';
-    const nombreAccion = esc(`${texto}: ${r.titulo}`);
-    const contenidoAccion = `${texto} <span aria-hidden="true">↗</span>`;
-    const accion = video
-      ? `<button class="resource-action" type="button" aria-label="${nombreAccion}" data-video="${videoKey(r)}">${contenidoAccion}</button>`
-      : `<a class="resource-action" aria-label="${nombreAccion}" href="${esc(https(r.url))}" target="_blank" rel="noopener noreferrer">${contenidoAccion}</a>`;
-
-    return `<article class="resource-row">
-      <span class="resource-symbol ${curso?.tono || 'algebra'}" aria-hidden="true">${simbolo}</span>
-      <div class="resource-info">
-        <h3>${esc(r.titulo)}</h3>
-        <p>${[r.materia, r.tema, formato].filter(Boolean).map(esc).join(' · ')}</p>
-      </div>
-      ${accion}
-    </article>`;
-  }).join('');
+  $('recursos').innerHTML = items.slice(0, visibles).map(r => tarjetaRecurso(r)).join('');
   $('contador-recursos').textContent = items.length ? `Mostrando ${Math.min(visibles,items.length)} de ${items.length} recursos` : '0 recursos';
   $('mostrar-mas').hidden = items.length <= visibles;
   $('sin-resultados').hidden = items.length > 0;
@@ -115,16 +127,63 @@ function aplicarFiltros({curso = 'Todas', formato = 'todos', consulta = ''} = {}
 
 const pantallas = [...document.querySelectorAll('[data-pantalla]')];
 
+function pintarCurso(curso, filtro) {
+  const grupos = new Map();
+  const otrosTemas = 'Otros temas';
+  const disponibles = recursos.filter(recurso => recurso.materia === curso.nombre && recursoDisponible(recurso));
+  for (const recurso of disponibles) {
+    const grupo = String(recurso.tema ?? '').match(/^parcial\s+([0-9]+)/i);
+    const nombre = grupo ? `Parcial ${grupo[1]}` : otrosTemas;
+    if (!grupos.has(nombre)) grupos.set(nombre, []);
+    grupos.get(nombre).push(recurso);
+  }
+
+  const ordenados = [...grupos.entries()]
+    .sort(([a], [b]) => a === otrosTemas ? 1 : b === otrosTemas ? -1 : a.localeCompare(b, 'es', {numeric: true}));
+  const elegido = ordenados.find(([nombre]) => identificador(nombre) === filtro);
+  const pagina = enlaceMateria(curso);
+  const enlaceFiltro = (nombre, hash, activo) =>
+    `<a href="${hash}"${activo ? ' aria-current="page"' : ''}>${nombre}</a>`;
+
+  $('curso-titulo').textContent = curso.nombre;
+  $('curso-ruta').textContent = curso.nombre;
+  $('curso-temas').textContent = curso.temas.join(' · ');
+  $('curso-cabecera').className = `course-heading ${curso.tono}`;
+  $('curso-ilustracion').src = `assets/${curso.imagen}`;
+  $('curso-filtros').innerHTML = ordenados.length
+    ? enlaceFiltro('Todos los recursos', pagina, !elegido) + ordenados.map(grupo => {
+      const [nombre] = grupo;
+      return enlaceFiltro(nombre, `${pagina}/${identificador(nombre)}`, grupo === elegido);
+    }).join('')
+    : '';
+
+  $('curso-recursos').innerHTML = ordenados.length
+    ? (elegido ? [elegido] : ordenados).map(([nombre, items]) => `
+        <section class="course-group">
+          <h2>${nombre}</h2>
+          <div class="resource-list">${items.map(r => tarjetaRecurso(r, false)).join('')}</div>
+        </section>
+      `).join('')
+    : '<p class="empty-state">Aún no hay recursos publicados para esta materia.</p>';
+}
+
 function mostrarPantalla(moverFoco = false) {
-  const fragmento = location.hash.slice(1);
-  const activa = pantallas.find(pantalla => pantalla.id === fragmento) || pantallas[0];
-  pantallas.forEach(pantalla => {pantalla.hidden = pantalla !== activa;});
+  const [pantalla, slug, filtro] = location.hash.slice(1).split('/');
+  const curso = pantalla === 'materias' && materias.find(m => identificador(m.nombre) === slug);
+  const pagina = curso ? 'curso' : pantalla === 'curso' ? 'materias' : pantalla;
+  const activa = pantallas.find(seccion => seccion.id === pagina) || pantallas[0];
+  if (curso) pintarCurso(curso, filtro);
+
+  pantallas.forEach(seccion => { seccion.hidden = seccion !== activa; });
   document.querySelectorAll('.site-nav a').forEach(enlace => {
-    if (enlace.hash === `#${activa.id}`) enlace.setAttribute('aria-current', 'page');
+    if (enlace.hash === `#${curso ? 'materias' : activa.id}`) enlace.setAttribute('aria-current', 'page');
     else enlace.removeAttribute('aria-current');
   });
+
+  const titulo = activa.querySelector('h1');
+  document.title = activa.id === 'inicio' ? 'Al Tablero | Biblioteca de estudio para el ITM' : `${titulo.textContent} | Al Tablero`;
   if (moverFoco) {
-    activa.querySelector('h1, h2')?.focus({preventScroll: true});
+    titulo.focus({preventScroll: true});
     window.scrollTo({top: 0, behavior: 'instant'});
   }
 }
@@ -154,13 +213,6 @@ $('accesos').addEventListener('click', event => {
   if (!enlace || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   aplicarFiltros({formato: enlace.dataset.recursoTipo});
-  irABiblioteca();
-});
-
-$('materia-tarjetas').addEventListener('click', event => {
-  const tarjeta = event.target.closest('[data-materia]');
-  if (!tarjeta) return;
-  aplicarFiltros({curso: tarjeta.dataset.materia});
   irABiblioteca();
 });
 
@@ -201,12 +253,12 @@ function tarjetaVideo([id, video]) {
         <span class="video-art" aria-hidden="true">
           <img loading="lazy" alt="" src="${video.local ? 'assets/'+id+'.webp' : 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}">
           <span class="category-tag">${esc(video.materia)}</span>
-          <span class="video-play">▶</span>
+          <span class="video-play"></span>
           ${duracion ? `<span class="video-time">${esc(duracion)}</span>` : ''}
         </span>
         <span class="video-card-title">${esc(video.titulo)}</span>
         <span class="video-card-meta">${[video.materia, video.tema].filter(Boolean).map(esc).join(' · ')}</span>
-        <span class="video-seen"${vistos.has(id) ? '' : ' hidden'}>✓ Visto</span>
+        <span class="video-seen"${vistos.has(id) ? '' : ' hidden'}>Visto</span>
       </button>
     </article>`;
 }
@@ -216,7 +268,7 @@ $('home-videos').addEventListener('click', abrirVideo);
 function actualizarBotonVisto() {
   const visto = vistos.has(videoActivo);
   $('video-completado').setAttribute('aria-pressed', String(visto));
-  $('video-completado').textContent = visto ? '✓ Visto' : 'Marcar como visto';
+  $('video-completado').textContent = visto ? 'Visto' : 'Marcar como visto';
 }
 
 function abrirVideo(event) {
@@ -245,6 +297,7 @@ function abrirVideo(event) {
 
 $('video-catalogo').addEventListener('click', abrirVideo);
 $('recursos').addEventListener('click', abrirVideo);
+$('curso-recursos').addEventListener('click', abrirVideo);
 $('video-close').addEventListener('click', () => $('video-dialog').close());
 $('video-dialog').addEventListener('click', event => {
   if (event.target === $('video-dialog')) $('video-dialog').close();
@@ -269,22 +322,7 @@ $('video-completado').addEventListener('click', () => {
   });
 });
 
-function actualizarCanal() {
-  const materiaElegida = $('video-materia').value;
-  $('canal-lista').querySelectorAll('[data-canal]').forEach(boton => {
-    boton.setAttribute('aria-pressed', String(boton.dataset.canal === materiaElegida));
-  });
-  pintarTutoriales();
-}
-
-$('video-materia').addEventListener('change', actualizarCanal);
-$('canal-lista').addEventListener('click', event => {
-  const boton = event.target.closest('[data-canal]');
-  if (!boton) return;
-  $('video-materia').value = boton.dataset.canal;
-  actualizarCanal();
-  irAPantalla('tutoriales');
-});
+$('video-materia').addEventListener('change', pintarTutoriales);
 $('video-material').addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -294,11 +332,4 @@ $('video-material').addEventListener('click', event => {
 if(Array.isArray(datos.horarios) && datos.horarios.length){$('horarios').innerHTML=datos.horarios.map(h=>`<div class="schedule-item"><strong>${esc(h.materia)}</strong><span>${esc(h.dia)} · ${esc(h.hora)} · ${esc(h.modalidad)}</span></div>`).join('');}else{$('horarios').innerHTML='<p class="schedule-empty">Horarios por anunciar</p>';}
 if(https(datos.formulario)){const a=$('contacto');a.href=https(datos.formulario);a.target='_blank';a.rel='noopener noreferrer';a.hidden=false;}
 pintar();
-actualizarCanal();
-
-
-const menuCompacto = document.querySelector('.rail-toggle');
-menuCompacto.addEventListener('click', () => {
-  const compacto = document.body.classList.toggle('compact-menu');
-  menuCompacto.setAttribute('aria-pressed', String(compacto));
-});
+pintarTutoriales();
