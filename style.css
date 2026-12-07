@@ -524,3 +524,26 @@ body:has(#inicio:not([hidden])) .footer a { color: #bfd1cb; border-color: #35454
  .study-books .math-cover { width:40%; height:100%; left:auto; right:0; }
  .study-books strong,.study-books .book-name { max-width:60%; }
 }
+
+.hero-lead { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); grid-template-rows: 1fr auto auto auto 1fr auto; gap:0 5px; align-items:center; padding:clamp(18px,2.2vw,36px); }
+.hero-lead .figure-stage { position:relative; grid-column:2; grid-row:1/6; align-self:stretch; min-height:225px; display:flex; flex-direction:column; justify-content:flex-end; }
+.hero-lead .figure-stage canvas { position:absolute; inset:0 0 24px; width:100%; height:calc(100% - 24px); cursor:grab; pointer-events:auto; touch-action:none; border-radius:20px; }
+.figure-stage canvas:active { cursor:grabbing; }
+.figure-stage small { color:#e3efea; text-align:center; font-size:.72rem; }
+.hero-lead .cover-topic { grid-area:2/1; }
+.hero-lead h1 { grid-area:3/1; font-size:clamp(2.2rem,3.6vw,4.8rem); max-width:none; }
+.hero-lead .cover-link { grid-area:4/1; justify-self:start; }
+.hero-lead .figure-tools { grid-area:6/1/7/3; display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid #ffffff32; margin:12px 0 0; color:#eef7ed; font-size:.8rem; padding-right:122px; min-height:50px; }
+.figure-tools input { width:clamp(60px,8vw,125px); accent-color:#b9edd0; cursor:pointer; }
+#figure-value { font-variant-numeric:tabular-nums; min-width:36px; }
+.figure-reset { background:transparent; color:#e0ece7; border:0; text-decoration:underline; text-underline-offset:3px; padding:5px 0; font-size:.78rem; }
+.hero-lead .cover-controls { bottom:clamp(18px,2.2vw,36px); right:clamp(18px,2.2vw,36px); }
+@media(max-width:560px){
+ .hero-lead { grid-template-columns:1fr; grid-template-rows:auto; row-gap:4px; }
+ .hero-lead .figure-stage { grid-area:1/1; min-height:175px; }
+ .hero-lead .cover-topic { grid-area:2/1; margin:8px 0 0; }
+ .hero-lead h1 { grid-area:3/1; }
+ .hero-lead .cover-link { grid-area:4/1; margin-top:8px; }
+ .hero-lead .figure-tools { grid-area:5/1; padding-right:0; }
+ .hero-lead .cover-controls { grid-area:4/1; position:relative; inset:auto; justify-self:end; margin-top:8px; }
+}

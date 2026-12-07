@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=atelier-1">
+  <link rel="stylesheet" href="style.css?v=atelier-2">
   <script src="contenido.js?v=tutoriales-1" defer></script>
   <script src="app.js?v=estudio-2" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
-  <script src="atelier.js?v=1" defer></script>
+  <script src="atelier.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" id="saltar-contenido" href="#contenido">Ir al contenido</a>
@@ -47,10 +47,19 @@
           <button type="submit">Buscar <span aria-hidden="true">↗</span></button>
         </form>
       <div class="hero-lead" data-tone="0" role="region" aria-label="Parciales destacados">
-        <canvas class="math-cover" data-shape="0" aria-hidden="true"></canvas>
+        <div class="figure-stage">
+          <canvas class="math-cover" data-shape="0" tabindex="0" role="group" aria-label="Figura tridimensional" aria-describedby="giro-ayuda"></canvas>
+          <small id="giro-ayuda">Arrastra para girar · o usa las flechas</small>
+        </div>
         <p class="cover-topic">Parcial 3</p>
         <h1 id="hero-title" tabindex="-1">Cálculo Integral</h1>
         <a class="cover-link" href="https://drive.google.com/file/d/1Px5Qf4o7uDCf5CyBtkhgXeOuPic7oRhM/view">Abrir parcial <span aria-hidden="true">↗</span></a>
+        <div class="figure-tools">
+          <label for="figure-width">Grosor</label>
+          <input type="range" id="figure-width" min="50" max="150" step="5" value="100" aria-valuetext="100 %">
+          <span id="figure-value">100 %</span>
+          <button type="button" class="figure-reset" aria-label="Restablecer figura" title="Restablecer figura">Restablecer</button>
+        </div>
         <div class="cover-controls"><button type="button" data-step="-1" aria-label="Parcial anterior">←</button><output aria-live="polite">1 / 4</output><button type="button" data-step="1" aria-label="Parcial siguiente">→</button></div>
 
       </div>

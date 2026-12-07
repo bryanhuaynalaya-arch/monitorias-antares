@@ -16,14 +16,22 @@
   const tau = Math.PI * 2;
   const {sin, cos} = Math;
 
-  function point(type, u, v) {
+  const model = feature.querySelector('canvas');
+  const thickness = document.querySelector('#figure-width');
+  const value = document.querySelector('#figure-value');
+  let yaw = 0, pitch = 0, frame = 0;
+  function refresh() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; draw(model); });
+  }
+  function point(type, u, v, width) {
     if (type === 2) {
-      const w = .64 * (v / Math.PI - 1);
+      const w = .64 * width * (v / Math.PI - 1);
       return [(1.15 + w*cos(u/2))*cos(u), (1.15 + w*cos(u/2))*sin(u), w*sin(u/2)];
     }
     const lobes = [3, 2, 0, 5][type];
     const radius = 1 + .24*cos(lobes*u);
-    const tube = .28 + .045*sin(3*u);
+    const tube = (.28 + .045*sin(3*u))*width;
     return [(radius+tube*cos(v))*cos(u), (radius+tube*cos(v))*sin(u), .43*sin(lobes*u)+tube*sin(v)];
   }
 
@@ -38,14 +46,19 @@
     if (!ctx) return;
     ctx.scale(ratio, ratio);
     const scale = Math.min(width*.30, height*.38);
-    const a = .58 + type*.14, b = -.56 + type*.18;
-    const project = ([x,y,z]) => {
+    const active = canvas === model;
+    const widthFactor = active ? Number(thickness.value)/100 : 1;
+    const a = .58 + type*.14 + (active ? pitch : 0), b = -.56 + type*.18;
+    const angle = active ? yaw : 0;
+    const ca = cos(angle), sa = sin(angle);
+    const project = ([px,py,z]) => {
+      const x = px*ca-py*sa, y = px*sa+py*ca;
       const vertical = y*cos(a) - z*sin(a);
       const depth = y*sin(a) + z*cos(a);
       return [width/2 + scale*(x*cos(b)-vertical*sin(b)),height/2 + scale*(x*sin(b)+vertical*cos(b)),depth];
     };
     const faces = [], nu = 88, nv = type===2 ? 14 : 20;
-    const mesh = Array.from({length:nu+1}, (_,i) => Array.from({length:nv+1}, (_,j) => project(point(type,tau*i/nu,tau*j/nv))));
+    const mesh = Array.from({length:nu+1}, (_,i) => Array.from({length:nv+1}, (_,j) => project(point(type,tau*i/nu,tau*j/nv,widthFactor))));
     for(let i=0;i<nu;i++) for(let j=0;j<nv;j++) {
       const corners = [mesh[i][j], mesh[i+1][j], mesh[i+1][j+1], mesh[i][j+1]];
       faces.push({corners, depth:corners.reduce((sum,p)=>sum+p[2],0)/4, i,j});
@@ -67,6 +80,42 @@
   }
   const observer = new ResizeObserver(entries=>entries.forEach(entry=>draw(entry.target)));
   document.querySelectorAll('.math-cover').forEach(canvas=>observer.observe(canvas));
+  function updateWidth() {
+    value.textContent = thickness.value+' %';
+    thickness.setAttribute('aria-valuetext', value.textContent);
+    refresh();
+  }
+  thickness.addEventListener('input', updateWidth);
+  function resetModel() {
+    yaw = pitch = 0;
+    thickness.value = 100;
+    updateWidth();
+  }
+  feature.querySelector('.figure-reset').addEventListener('click', resetModel);
+  let drag = null;
+  model.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    model.setPointerCapture(event.pointerId);
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  });
+  model.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    yaw += (event.clientX-drag.x)*.014;
+    pitch += (event.clientY-drag.y)*.014;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    refresh();
+  });
+  model.addEventListener('lostpointercapture', () => { drag = null; });
+  model.addEventListener('keydown', event => {
+    const turns = {ArrowLeft:[-.16,0], ArrowRight:[.16,0], ArrowUp:[0,-.16], ArrowDown:[0,.16]};
+    const turn = turns[event.key];
+    if (!turn) return;
+    event.preventDefault();
+    event.stopPropagation();
+    yaw += turn[0]; pitch += turn[1];
+    refresh();
+  });
   let current = 0;
   function show(index) {
     current = (index + slides.length) % slides.length;
@@ -78,6 +127,7 @@
     feature.dataset.tone = current;
     const canvas = feature.querySelector('canvas');
     canvas.dataset.shape = current;
+    resetModel();
     draw(canvas);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       canvas.animate([{opacity:.25,transform:'translateX(12px) rotate(3deg)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
@@ -86,7 +136,7 @@
   previous.addEventListener('click',()=>show(current-1));
   next.addEventListener('click',()=>show(current+1));
   feature.addEventListener('keydown',event=>{
-    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    if (event.target === thickness || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     show(current+(event.key==='ArrowRight'?1:-1));
   });
