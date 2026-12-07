@@ -16,7 +16,7 @@
   };
 
   ctx.lineWidth = 1;
-  ctx.strokeStyle = '#446057';
+  ctx.strokeStyle = '#34485e';
   for (let i = 0; i <= 8; i++) line(x(i / 4), y(0), x(i / 4), y(4.35));
   for (let i = 0; i <= 8; i++) line(x(0), y(i / 2), x(2.18), y(i / 2));
 
@@ -25,12 +25,12 @@
     const top = y(end ** 2);
     const width = x(end) - x(end - 0.25);
     ctx.fillStyle = 'rgba(226,178,107,0.30)';
-    ctx.strokeStyle = '#b9955e';
+    ctx.strokeStyle = '#9e8057';
     ctx.fillRect(x(end - 0.25), top, width, bottom - top);
     ctx.strokeRect(x(end - 0.25), top, width, bottom - top);
   }
 
-  ctx.strokeStyle = '#b2c0aa';
+  ctx.strokeStyle = '#afbdd2';
   ctx.lineWidth = 2;
   line(x(0), y(0), x(2.18), y(0));
   line(x(0), y(0), x(0), y(4.35));
@@ -45,7 +45,7 @@
   }
   ctx.stroke();
 
-  ctx.fillStyle = '#c9d6c6';
+  ctx.fillStyle = '#cfdbed';
   ctx.font = '27px system-ui';
   ctx.fillText('0', x(0) - 25, y(0) + 36);
   ctx.fillText('1', x(1) - 7, y(0) + 36);

@@ -150,6 +150,7 @@ function pintarCurso(curso, filtro) {
   $('curso-temas').textContent = curso.temas.join(' · ');
   $('curso-cabecera').className = `course-heading ${curso.tono}`;
   $('curso-ilustracion').src = `assets/${curso.imagen}`;
+  $('grafica-integral').hidden = curso.tono !== 'integral' || Boolean(elegido && filtro !== 'parcial-3');
   $('curso-filtros').innerHTML = ordenados.length
     ? enlaceFiltro('Todos los recursos', pagina, !elegido) + ordenados.map(grupo => {
       const [nombre] = grupo;
