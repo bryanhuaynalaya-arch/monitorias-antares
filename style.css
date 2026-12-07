@@ -85,10 +85,11 @@ h1, h2 { font-family: var(--serif); font-weight: 550; line-height: 1.08; letter-
   gap: 12px;
   flex-shrink: 0;
   text-decoration: none;
-  font: 750 25px/1 var(--sans);
-  letter-spacing: -.05em;
+  font: 650 22px/1 var(--serif);
+  letter-spacing: .045em;
+  text-transform: uppercase;
 }
-.brand img { border-radius: 50%; object-fit: cover; }
+.brand img { object-fit: contain; }
 .site-nav { display: flex; align-items: center; gap: clamp(13px, 2.1vw, 31px); }
 .site-nav a {
   min-height: 44px;
