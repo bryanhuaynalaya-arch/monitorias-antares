@@ -1,4 +1,4 @@
-const materias = [
+const materiasBase = [
   {nombre:'Matemáticas Básicas', tono:'algebra', imagen:'matematicas.webp', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
   {nombre:'Geometría Vectorial', tono:'geometria', imagen:'geometria.webp', temas:['Vectores','Rectas','Planos']},
   {nombre:'Cálculo Diferencial', tono:'diferencial', imagen:'calculo.webp', temas:['Límites','Derivadas','Aplicaciones']},
@@ -11,6 +11,8 @@ const identificador = texto => normalizar(texto).replace(/[^a-z0-9]+/g, '-');
 const enlaceMateria = curso => `#materias/${identificador(curso.nombre)}`;
 const tipos = [['Todos','todos'],['Videos','video'],['Documentos','documento'],['Parciales','parcial']];
 const datos = window.CONTENIDO || {recursos:[],horarios:[],formulario:''};
+const archivoItm = window.ARCHIVO_ITM || {materias: [], recursos: []};
+const materias = [...materiasBase, ...archivoItm.materias];
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const https = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
@@ -19,7 +21,7 @@ const lessonData = [
   ['area-integral','El área bajo una recta','Cálculo Integral','Integral definida'],
   ['recta-tangente','La tangente a una parábola','Cálculo Diferencial','Derivadas']
 ].map(([local,titulo,materia,tema]) => ({local,titulo,materia,tema,tipo:'video',duracion:'0:18',url:'assets/'+local+'.mp4'}));
-const recursos = [...lessonData, ...(Array.isArray(datos.recursos) ? datos.recursos : [])];
+const recursos = [...lessonData, ...(Array.isArray(datos.recursos) ? datos.recursos : []), ...archivoItm.recursos];
 const videoKey = recurso => lessonData.includes(recurso) ? recurso.local : youtubeId(recurso.url);
 const videos = new Map();
 for (const recurso of recursos) {
@@ -40,7 +42,9 @@ let materia = 'Todas', tipo = 'todos', visibles = 12;
 let videoActivo = null;
 const tarjetas = materias.map(curso => `
   <a class="subject-card ${curso.tono}" href="${enlaceMateria(curso)}">
-    <img src="assets/${curso.imagen}" width="380" height="190" alt="" loading="lazy">
+    ${curso.imagen
+      ? `<img src="assets/${curso.imagen}" width="380" height="190" alt="" loading="lazy">`
+      : `<span class="subject-illustration" aria-hidden="true">${esc(curso.simbolo)}</span>`}
     <span class="subject-info">
       <strong>${esc(curso.nombre)}</strong>
       <span>${curso.temas.slice(0, 3).map(esc).join(' · ')}</span>
@@ -68,8 +72,9 @@ function tarjetaRecurso(r, mostrarMateria = true) {
   const parcial = r.tipo === 'parcial';
   const carpeta = r.url.includes('/folders/');
   const curso = materias.find(m => m.nombre === r.materia);
-  const formato = video ? 'Video' : parcial ? 'Parcial' : carpeta ? 'Carpeta' : 'Documento';
-  const simbolo = video ? 'VID' : parcial ? 'PDF' : carpeta ? 'DIR' : 'DOC';
+  const extension = r.extension?.toUpperCase();
+  const formato = video ? 'Video' : carpeta ? 'Carpeta' : extension || (parcial ? 'Parcial' : 'Documento');
+  const simbolo = video ? 'VID' : carpeta ? 'DIR' : extension || (parcial ? 'PDF' : 'DOC');
   const titulo = String(r.titulo).replace(/_+/g, ' ');
   const texto = video ? 'Ver video' : parcial ? 'Abrir parcial' : carpeta ? 'Abrir carpeta' : 'Abrir material';
   const nombreAccion = esc(`${texto}: ${titulo}`);
@@ -78,8 +83,9 @@ function tarjetaRecurso(r, mostrarMateria = true) {
     ? `<button class="resource-action" type="button" aria-label="${nombreAccion}" data-video="${videoKey(r)}">${contenidoAccion}</button>`
     : `<a class="resource-action" aria-label="${nombreAccion}" href="${esc(https(r.url))}" target="_blank" rel="noopener noreferrer">${contenidoAccion}</a>`;
 
-  const archivo = parcial && https(r.url).match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);
-  const descarga = archivo ? `<a class="resource-action download-action" aria-label="Descargar PDF: ${esc(titulo)}" href="https://drive.google.com/uc?export=download&amp;id=${archivo[1]}">Descargar PDF <span class="icon-arrow icon-down" aria-hidden="true"></span></a>` : '';
+  const archivo = !video && !carpeta && (extension || parcial) && https(r.url).match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);
+  const etiquetaDescarga = extension && extension !== 'PDF' ? 'Descargar archivo' : 'Descargar PDF';
+  const descarga = archivo ? `<a class="resource-action download-action" aria-label="${etiquetaDescarga}: ${esc(titulo)}" href="https://drive.google.com/uc?export=download&amp;id=${archivo[1]}">${etiquetaDescarga} <span class="icon-arrow icon-down" aria-hidden="true"></span></a>` : '';
 
   return `<article class="resource-row">
     <span class="resource-symbol ${curso?.tono || 'algebra'}" aria-hidden="true">${simbolo}</span>
@@ -130,10 +136,16 @@ const pantallas = [...document.querySelectorAll('[data-pantalla]')];
 function pintarCurso(curso, filtro) {
   const grupos = new Map();
   const otrosTemas = 'Otros temas';
+  const categorias = new Map([
+    ['parcial final', 'Parcial final'], ['parcial institucional', 'Parcial institucional'],
+    ['cronogramas', 'Cronogramas'], ['cronograma', 'Cronogramas'],
+    ['habilitaciones', 'Habilitaciones'], ['quices', 'Quices'],
+    ['talleres', 'Talleres'], ['libro', 'Lecturas']
+  ]);
   const disponibles = recursos.filter(recurso => recurso.materia === curso.nombre && recursoDisponible(recurso));
   for (const recurso of disponibles) {
     const grupo = String(recurso.tema ?? '').match(/^parcial\s+([0-9]+)/i);
-    const nombre = grupo ? `Parcial ${grupo[1]}` : otrosTemas;
+    const nombre = grupo ? `Parcial ${grupo[1]}` : (categorias.get(normalizar(recurso.tema)) || otrosTemas);
     if (!grupos.has(nombre)) grupos.set(nombre, []);
     grupos.get(nombre).push(recurso);
   }
@@ -149,7 +161,10 @@ function pintarCurso(curso, filtro) {
   $('curso-ruta').textContent = curso.nombre;
   $('curso-temas').textContent = curso.temas.join(' · ');
   $('curso-cabecera').className = `course-heading ${curso.tono}`;
-  $('curso-ilustracion').src = `assets/${curso.imagen}`;
+  const ilustracion = $('curso-ilustracion');
+  ilustracion.hidden = !curso.imagen;
+  if (curso.imagen) ilustracion.src = `assets/${curso.imagen}`;
+  $('curso-cabecera').classList.toggle('course-heading--text', !curso.imagen);
   $('grafica-integral').hidden = curso.tono !== 'integral' || Boolean(elegido && filtro !== 'parcial-3');
   $('curso-filtros').innerHTML = ordenados.length
     ? enlaceFiltro('Todos los recursos', pagina, !elegido) + ordenados.map(grupo => {
