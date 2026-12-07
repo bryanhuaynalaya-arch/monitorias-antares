@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="titulo">
+  <title id="titulo">Al Tablero · Libro y trayectoria parabólica</title>
+  <rect width="96" height="96" rx="16" fill="#18161a"/>
+  <g fill="none" stroke="#f6dfb9" stroke-width="4.8" stroke-linejoin="round">
+    <path d="M34 7H9v40c0 19 16 34 39 43 23-9 39-24 39-43V7H62"/>
+    <path d="M24 50Q48 -17 72 50"/>
+    <path d="M48 58c-8-8-19-10-27-8l-5 16c12-3 24 0 32 7 8-7 20-10 32-7l-5-16c-8-2-19 0-27 8Zm0 0v15"/>
+  </g>
+  <circle cx="48" cy="16.5" r="5.5" fill="#f6dfb9"/>
+</svg>
