@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183231">
+  <meta name="theme-color" content="#17151a">
   <meta name="description" content="Parciales, talleres y monitorías de matemáticas y física para estudiantes del ITM. Al Tablero es una iniciativa estudiantil independiente.">
   <title>Al Tablero | Biblioteca de estudio para estudiantes del ITM</title>
   <link rel="icon" href="assets/al-tablero-marca.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=aurora-1">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@450;550&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=orbita-1">
   <script src="contenido.js?v=tutoriales-1" defer></script>
   <script src="app.js?v=aula-1" defer></script>
   <script src="notas.js?v=calculadora-1" defer></script>
-  <script src="atelier.js?v=aurora-1" defer></script>
+  <script src="atelier.js?v=orbita-1" defer></script>
 </head>
 <body>
   <a class="skip-link" id="saltar-contenido" href="#contenido">Ir al contenido</a>
@@ -32,7 +32,7 @@
       <a href="#notas" aria-label="Notas" title="Notas"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 2h14v20H5z M8 6h8 M8 11h2 M14 11h2 M8 16h2 M14 16h2"/></svg></span><span class="nav-label">Notas</span></a>
       <a href="#monitorias" aria-label="Monitorías" title="Monitorías"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 5h18v13H9l-5 3v-3H3z M7 10h10"/></svg></span><span class="nav-label">Monitorías</span></a>
     </nav>
-    <details class="channel-menu" id="canales" open>
+    <details class="channel-menu" id="canales">
       <summary>Por materia</summary>
       <nav id="canal-lista" aria-label="Canales de estudio"></nav>
     </details>
@@ -47,9 +47,9 @@
           <button type="submit">Buscar <span aria-hidden="true">↗</span></button>
         </form>
       <div class="hero-lead" data-tone="0" role="region" aria-label="Parciales destacados">
-        <img class="sky-campus" src="assets/mural-itm.webp" width="1983" height="793" alt="Mural de cerámica sobre una isla flotante: una parábola y un área rayada recorren las montañas bajo las letras ITM." fetchpriority="high">
+        <figure class="cover-plot"><img src="assets/diagrama-integral.webp" width="1116" height="630" alt="Ocho rectángulos aproximan el área bajo la curva de velocidad v(t) = t²."><figcaption>v(t) = t² · De 0 a 2 s, el desplazamiento es 8/3 m.</figcaption></figure>
         <p class="cover-topic">Parcial destacado</p>
-        <h1 id="hero-title" tabindex="-1">Cálculo Integral <em>– Parcial 3</em></h1>
+        <h1 id="hero-title" tabindex="-1">Cálculo Integral <em>Parcial 3</em></h1>
         <a class="cover-link" href="https://drive.google.com/file/d/1Px5Qf4o7uDCf5CyBtkhgXeOuPic7oRhM/view">Abrir parcial <span aria-hidden="true">↗</span></a>
         <div class="cover-controls"><button type="button" data-step="-1" aria-label="Parcial anterior">←</button><output aria-live="polite">1 / 4</output><button type="button" data-step="1" aria-label="Parcial siguiente">→</button></div>
 
@@ -203,4 +203,3 @@
   </dialog>
 </body>
 </html>
-
