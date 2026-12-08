@@ -199,6 +199,11 @@ function pintarCurso(curso, filtro) {
 
 function mostrarPantalla(moverFoco = false) {
   const [pantalla, slug, filtro] = location.hash.slice(1).split('/');
+  if (pantalla === 'notas') {
+    location.replace($('enlace-calculadora').href);
+    return;
+  }
+
   const curso = pantalla === 'materias' && materias.find(m => identificador(m.nombre) === slug);
   const pagina = curso ? 'curso' : pantalla === 'curso' ? 'materias' : pantalla;
   const activa = pantallas.find(seccion => seccion.id === pagina) || pantallas[0];
