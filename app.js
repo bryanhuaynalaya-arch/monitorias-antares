@@ -1,10 +1,10 @@
 const materiasBase = [
-  {nombre:'Matemáticas Básicas', tono:'algebra', imagen:'materias/matematicas-basicas.webp', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
-  {nombre:'Geometría Vectorial', tono:'geometria', imagen:'materias/geometria-vectorial.webp', temas:['Vectores','Rectas','Planos']},
-  {nombre:'Cálculo Diferencial', tono:'diferencial', imagen:'materias/calculo-diferencial.webp', temas:['Límites','Derivadas','Aplicaciones']},
-  {nombre:'Álgebra Lineal', tono:'lineal', imagen:'materias/algebra-lineal.webp', temas:['Matrices','Sistemas','Espacios vectoriales']},
-  {nombre:'Cálculo Integral', tono:'integral', imagen:'materias/calculo-integral.webp', temas:['Integrales','Técnicas','Aplicaciones']},
-  {nombre:'Física Mecánica', tono:'fisica', imagen:'materias/fisica-mecanica.webp', temas:['Movimiento','Fuerzas','Energía']}
+  {nombre:'Matemáticas Básicas', tono:'algebra', imagen:'editorial/matematicas-basicas.webp', temas:['Álgebra','Funciones','Ecuaciones','Trigonometría']},
+  {nombre:'Geometría Vectorial', tono:'geometria', imagen:'editorial/geometria-vectorial.webp', temas:['Vectores','Rectas','Planos']},
+  {nombre:'Cálculo Diferencial', tono:'diferencial', imagen:'editorial/calculo-diferencial.webp', temas:['Límites','Derivadas','Aplicaciones']},
+  {nombre:'Álgebra Lineal', tono:'lineal', imagen:'editorial/algebra-lineal.webp', temas:['Matrices','Sistemas','Espacios vectoriales']},
+  {nombre:'Cálculo Integral', tono:'integral', imagen:'editorial/calculo-integral.webp', temas:['Integrales','Técnicas','Aplicaciones']},
+  {nombre:'Física Mecánica', tono:'fisica', imagen:'editorial/fisica-mecanica.webp', temas:['Movimiento','Fuerzas','Energía']}
 ];
 const normalizar = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es').trim();
 const identificador = texto => normalizar(texto).replace(/[^a-z0-9]+/g, '-');
@@ -24,7 +24,7 @@ const portadasArchivo = new Set([
 ]);
 const materiasArchivo = archivoItm.materias.map(curso => {
   const slug = identificador(curso.nombre);
-  return portadasArchivo.has(slug) ? {...curso, imagen:`materias/${slug}.webp`} : curso;
+  return portadasArchivo.has(slug) ? {...curso, imagen:`editorial/${slug}.webp`} : curso;
 });
 const materias = [...materiasBase, ...materiasArchivo];
 const $ = id => document.getElementById(id);
@@ -286,7 +286,7 @@ function tarjetaVideo([id, video]) {
     return `<article class="video-card ${curso?.tono || 'algebra'}">
       <button type="button" data-video="${id}" aria-label="Ver tutorial: ${esc(video.titulo)}">
         <span class="video-art" aria-hidden="true">
-          <img loading="lazy" alt="" src="${video.local ? 'assets/'+id+'.webp' : 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}">
+          <img loading="lazy" alt="" src="${video.local ? 'assets/editorial/'+id+'.webp' : 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}">
           <span class="category-tag">${esc(video.materia)}</span>
           <span class="video-play"></span>
           ${duracion ? `<span class="video-time">${esc(duracion)}</span>` : ''}
