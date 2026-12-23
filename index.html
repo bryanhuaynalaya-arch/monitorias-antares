@@ -17,6 +17,19 @@
   <script src="atelier.js?v=observatorio-1" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9078130852093011" crossorigin="anonymous"></script>
   <script src="tema.js?v=1"></script>
+  <style>
+    .video-course-card{display:grid;grid-template-columns:clamp(84px,17vw,136px) minmax(0,1fr);gap:clamp(14px,3vw,24px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;margin:0 0 18px;padding:14px;max-width:100%}
+    .video-course-card:hover{border-color:var(--line-hover);background:var(--hover)}
+    .video-course-card>img{width:100%;height:auto;aspect-ratio:1055/1491;object-fit:contain;border-radius:8px;background:#152239}
+    .video-course-copy{display:grid;gap:7px;min-width:0}
+    .video-course-copy>strong{font-size:clamp(1.15rem,2.6vw,1.8rem);line-height:1.15}
+    .video-course-copy>span:not(.eyebrow){font-size:.88rem;color:var(--muted)}
+    .video-course-copy .video-course-cta{color:var(--link)!important;font-weight:750;margin-top:5px}
+    @media(max-width:460px){.video-course-card{grid-template-columns:82px minmax(0,1fr);padding:10px;gap:12px}.video-course-copy>span:not(.eyebrow){font-size:.8rem}}
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{const filtro=document.getElementById('video-materia'),tarjeta=document.getElementById('curso-mb-tutoriales');const actualizar=()=>{tarjeta.hidden=!(filtro.value==='Todas'||filtro.value==='Matemáticas Básicas')};filtro.addEventListener('change',actualizar);actualizar()});
+  </script>
 </head>
 <body>
   <a class="skip-link" id="saltar-contenido" href="#contenido">Ir al contenido</a>
@@ -95,6 +108,7 @@
           <h2 id="tutorial-heading">Videotutoriales</h2>
           <a class="text-link" href="#tutoriales">Ver todos</a>
         </div>
+        <a class="video-course-card" href="tutoriales/matematicas-basicas/"><img src="assets/editorial/portada-matematicas-basicas.webp" onerror="this.onerror=null;this.src='assets/editorial/matematicas-basicas.webp'" alt="" width="1055" height="1491" loading="lazy"><span class="video-course-copy"><span class="eyebrow">Paso a Paso</span><strong>Matemáticas Básicas</strong><span>Curso desde cero · 8 módulos · 48 lecciones previstas</span><span class="video-course-cta">Ver curso <span aria-hidden="true">→</span></span></span></a>
         <div id="home-videos" class="video-grid"></div>
       </section>
     </section>
@@ -110,6 +124,7 @@
             <p id="video-progreso-texto" role="status"></p>
             <progress id="video-progreso-barra" aria-label="Tutoriales completados"></progress>
           </div>
+          <a id="curso-mb-tutoriales" class="video-course-card" href="tutoriales/matematicas-basicas/"><img src="assets/editorial/portada-matematicas-basicas.webp" onerror="this.onerror=null;this.src='assets/editorial/matematicas-basicas.webp'" alt="" width="1055" height="1491" loading="lazy"><span class="video-course-copy"><span class="eyebrow">Paso a Paso</span><strong>Matemáticas Básicas</strong><span>Curso desde cero · 8 módulos · 48 lecciones previstas</span><span class="video-course-cta">Ver curso <span aria-hidden="true">→</span></span></span></a>
           <div id="video-catalogo" class="video-grid"></div>
           <div id="video-vacio" class="video-empty" hidden>
             <h3 id="video-vacio-titulo">Los tutoriales se publicarán aquí</h3>
