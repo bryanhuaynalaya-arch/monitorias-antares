@@ -117,7 +117,7 @@ h1, h2 { font-family: var(--sans); font-weight: 750; line-height: 1.08; letter-s
   letter-spacing: -.045em;
   text-decoration: none;
 }
-.brand img { width: 40px; height: 44px; object-fit: contain; }
+.brand img { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 10px; }
 .site-nav {
   grid-row: 2;
   grid-column: 1 / -1;
