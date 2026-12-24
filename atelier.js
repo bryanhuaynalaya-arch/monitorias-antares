@@ -24,8 +24,8 @@
     const end = i / 4;
     const top = y(end ** 2);
     const width = x(end) - x(end - 0.25);
-    ctx.fillStyle = 'rgba(226,178,107,0.30)';
-    ctx.strokeStyle = '#9e8057';
+    ctx.fillStyle = 'rgba(50,145,238,0.30)';
+    ctx.strokeStyle = '#589dda';
     ctx.fillRect(x(end - 0.25), top, width, bottom - top);
     ctx.strokeRect(x(end - 0.25), top, width, bottom - top);
   }
@@ -35,7 +35,7 @@
   line(x(0), y(0), x(2.18), y(0));
   line(x(0), y(0), x(0), y(4.35));
 
-  ctx.strokeStyle = '#f8ce87';
+  ctx.strokeStyle = '#ff786e';
   ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.moveTo(x(0), y(0));
@@ -54,6 +54,6 @@
   ctx.fillText('x', x(2.18) + 10, y(0) + 9);
   ctx.fillText('y', x(0) - 7, y(4.35) - 17);
   ctx.font = 'italic 39px Georgia';
-  ctx.fillStyle = '#ffdb9c';
+  ctx.fillStyle = '#ff9990';
   ctx.fillText('y = x²', x(1.36), y(4.05));
 })();

@@ -21,7 +21,7 @@
       root.dataset.theme = theme;
       label.textContent = light ? 'Modo oscuro' : 'Modo claro';
       button.setAttribute('aria-label', light ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
-      themeColor.content = light ? '#ffffff' : '#111520';
+      themeColor.content = light ? '#ffffff' : '#091822';
     }
 
     button.addEventListener('click', () => {
